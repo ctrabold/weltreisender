@@ -66,7 +66,9 @@
 {{- /* diary posts: short localised date (year and month are given by the sections above), full
      title stays on the page, in the tab and in the prev/next links */ -}}
 {{- if and .Page.IsPage .Page.File (findRE `^docs/20\d\d/` .Page.File.Path) -}}
-  {{- time.Format (i18n "menu.dateFormat") .Page.Date -}}
+  {{- /* fixed width for a calm column: weekday, zero-padded day, 3-letter month ("Mo 02 Nov") */ -}}
+  {{- $d := .Page.Date -}}
+  {{- index (split (i18n "menu.weekdays") " ") (int $d.Weekday) }} {{ $d.Format "02" }} {{ index (split (i18n "menu.months") " ") (sub (int $d.Month) 1) -}}
 {{- else -}}
   {{- partial "docs/title" .Page -}}
 {{- end -}}

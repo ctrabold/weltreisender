@@ -582,6 +582,11 @@
   color: var(--menu-muted);
 }
 
+/* menu dates: digits of equal width, so the days line up under each other */
+.book-menu-content li > a {
+  font-variant-numeric: tabular-nums;
+}
+
 .book-menu-content li > a:not(.active):hover,
 .book-menu-content li > a:not(.active):focus-visible {
   color: var(--body-font-color);
