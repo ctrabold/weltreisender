@@ -16,7 +16,7 @@
     {{ with $groups }}
       {{/* data-pswp: one lightbox across all post grids, so it continues into the next post */}}
       <div class="markdown book-tag-photos" data-pswp>
-        <h2>{{ i18n "tagPhotos" }}</h2>
+        <h2 id="photos">{{ i18n "tagPhotos" }}<a class="anchor" href="#photos" aria-label="{{ partial "docs/text/i18n" "Link" }}"></a></h2>
         {{ range . }}
           <h3><a href="{{ .post.RelPermalink }}">{{ .post.LinkTitle }}</a></h3>
           {{ partial "docs/gallery-grid" (dict "page" $page "images" .images "grouped" true) }}
@@ -24,4 +24,11 @@
       </div>
     {{ end }}
   {{ end }}
+{{ end }}
+
+{{/* tag and category pages: heading above the list of posts, linkable as #posts (and #photos above) */}}
+{{ if eq .Kind "term" }}
+  <div class="markdown">
+    <h2 id="posts">{{ i18n "tagPosts" }}<a class="anchor" href="#posts" aria-label="{{ partial "docs/text/i18n" "Link" }}"></a></h2>
+  </div>
 {{ end }}

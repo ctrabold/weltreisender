@@ -6,6 +6,7 @@ tripProfile.aria = 'Höhenprofil aller Radetappen der Reise. Jede Etappe ist ein
 tripProfile.caption = '<strong>{{ .km }} km</strong> insgesamt mit ↗ <strong>{{ .ascent }} m</strong> Aufstieg (≈ {{ .everest }}× Mount Everest). Höchster Punkt <strong>{{ .highest }} m</strong> am {{ with .place }} {{ . }}{{ end }}'
 tripProfile.hint = 'Klick auf die Kurve öffnet den Tag, an dem ich dort war.'
 tagPhotos = 'Bilder'
+tagPosts = 'Beiträge'
 photos = 'Fotos'
 datasheet.title = 'Tagesdaten'
 datasheet.day = 'Tag der Reise'

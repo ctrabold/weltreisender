@@ -6,6 +6,7 @@ tripProfile.aria = 'Height profile of all bike rides of the trip. Every stage li
 tripProfile.caption = '<strong>{{ .km }} km</strong> ridden with ↗ <strong>{{ .ascent }} m</strong> ascent (≈ {{ .everest }}× Mount Everest). Highest point <strong>{{ .highest }} m</strong> on {{ with .place }} {{ . }}{{ end }}'
 tripProfile.hint = 'Click the curve to open the day I was there.'
 tagPhotos = 'Pictures'
+tagPosts = 'Posts'
 photos = 'photos'
 datasheet.title = 'Day data'
 datasheet.day = 'Day of the trip'
