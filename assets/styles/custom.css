@@ -688,3 +688,8 @@ svg.heading-icon {
   font-size: 1.2em;
   line-height: 1.1;
 }
+
+/* categories and tags under a post (docs/post-meta): same icon gap as the date (theme a.flex) */
+.book-post-terms {
+  gap: 0.5em;
+}

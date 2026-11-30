@@ -1,0 +1,20 @@
+{{- /* copy of the hugo-book partial (theme c3319fd): categories and tags get an icon like the date */ -}}
+{{ with .Date }}
+  <a class="flex align-center text-small book-post-date">
+    <svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" "calendar" }}</svg>
+    <span>{{ partial "docs/date" (dict "Date" . "Format" $.Site.Params.BookDateFormat) }}</span>
+  </a>
+{{ end }}
+
+{{ range $taxonomy, $_ := .Site.Taxonomies }}
+  {{ with $terms := $.GetTerms $taxonomy }}
+  {{- /* icon per taxonomy, like the calendar of the date: folder for categories, tag for tags */ -}}
+  <div class="flex align-center text-small book-post-terms">
+    <svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" (cond (eq $taxonomy "categories") "folder" "tag") }}</svg>
+    <span>
+    {{- range $n, $term := $terms }}{{ if $n }}, {{ end }}
+      <a href="{{ $term.RelPermalink }}">{{ $term.Title }}</a>
+    {{- end }}</span>
+  </div>
+  {{ end }}
+{{ end }}
