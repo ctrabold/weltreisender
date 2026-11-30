@@ -72,7 +72,7 @@ title = 'Christian Trabold - Travel Blog - World Traveller'
 [params]
   BookTheme = 'auto'
   BookComments = false
-  BookSearch = false
+  BookSearch = true # full-text search below the switches in the menu (docs/menu)
   # BookLastChangeLink = 'https://github.com/ctrabold/weltreisender/commit/{{ .GitInfo.Hash }}'
   # BookEditLink = 'https://github.com/ctrabold/weltreisender/edit/main/{{ .Path }}'
   # trip whose numbers the homepage profile and the data page show (key of params.trips)

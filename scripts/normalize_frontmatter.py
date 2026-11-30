@@ -56,6 +56,7 @@ ORDER = [
     "bookCollapseSection",
     "bookInlineSection",
     "bookToc",
+    "bookSearchExclude",
     "noprevnext",
     "nodateline",
     "disable_comments",

@@ -6,6 +6,7 @@ draft: false
 tags: []
 categories: []
 bookToc: false
+bookSearchExclude: true # overview of maps/photos/charts, nothing to search
 ---
 
 ## Die Reise in Zahlen {icon="calculate"}
