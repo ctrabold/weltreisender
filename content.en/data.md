@@ -46,3 +46,31 @@ How I felt on the days I wrote my diary.
 The line shows the range of the day. On cold days (below 14 °C on average) the dot marks the low, on warm days (above 20 °C) the high, and the mean in between.
 
 {{< trip-metrics chart="temperature" >}}
+
+## Fun Statistics {#fun-stats icon="celebration"}
+
+Counted on the road, with no claim to accuracy. ∞ means too many to count.
+
+### People
+
+{{< fun-stats group="people" >}}
+
+### Drinks
+
+{{< fun-stats group="drinks" >}}
+
+### Body & Mind
+
+{{< fun-stats group="body" >}}
+
+### On the Road
+
+{{< fun-stats group="road" >}}
+
+### Gear
+
+{{< fun-stats group="gear" >}}
+
+### And Also
+
+{{< fun-stats group="other" >}}

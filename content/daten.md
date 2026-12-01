@@ -46,3 +46,31 @@ So ging es mir an den Tagen, an denen ich Tagebuch geschrieben habe.
 Der Strich zeigt die Spanne des Tages. Der Punkt zeigt an kalten Tagen (im Mittel unter 14 °C) die Tiefsttemperatur, an warmen Tagen (über 20 °C) die Höchsttemperatur, dazwischen den Mittelwert.
 
 {{< trip-metrics chart="temperature" >}}
+
+## Spaß-Statistiken {#fun-stats icon="celebration"}
+
+Unterwegs mitgezählt, ohne Anspruch auf Genauigkeit. ∞ heißt: zu viele zum Zählen.
+
+### Menschen
+
+{{< fun-stats group="people" >}}
+
+### Getränke
+
+{{< fun-stats group="drinks" >}}
+
+### Körper & Kopf
+
+{{< fun-stats group="body" >}}
+
+### Unterwegs
+
+{{< fun-stats group="road" >}}
+
+### Ausrüstung
+
+{{< fun-stats group="gear" >}}
+
+### Und sonst
+
+{{< fun-stats group="other" >}}

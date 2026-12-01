@@ -1,0 +1,25 @@
+{{- /*
+  Fun statistics of the trip as tiles (emoji, value, label, optional note), one group per call,
+  from data/fun_stats.yaml. Labels are picked by page language (de/en keys in the data).
+  Usage: {{< fun-stats group="people|drinks|body|road|gear|other" >}} below a Markdown heading.
+  Items without value become one wide line of text.
+*/ -}}
+{{- $group := .Get "group" }}
+{{- $lang := .Page.Language.Lang }}
+{{- $found := where hugo.Data.fun_stats "group" $group }}
+{{- if not $found }}{{ errorf "fun-stats: unknown group %q in %s" $group .Position }}{{ end }}
+{{- range $found }}
+<ul class="fun-stats">
+  {{- range .items }}
+  <li class="fun-stat{{ if not .value }} fun-stat-wide{{ end }}">
+    {{- if .value }}
+    <span class="fun-stat-top"><span class="fun-stat-value">{{ .value }}</span><span class="fun-stat-emoji" aria-hidden="true">{{ .emoji }}</span></span>
+    <span class="fun-stat-label">{{ index . $lang }}</span>
+    {{- with .note }}<span class="fun-stat-note">{{ index . $lang }}</span>{{ end }}
+    {{- else }}
+    <span class="fun-stat-emoji" aria-hidden="true">{{ .emoji }}</span><span class="fun-stat-label">{{ index . $lang }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

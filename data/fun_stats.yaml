@@ -1,0 +1,66 @@
+# Fun statistics of the trip (Germany–Singapore), counted on the road; shown by
+# {{< fun-stats group="…" >}} on the data page (content/daten.md, content.en/data.md).
+# Source: post 2010-05-02b. value is text ("∞" = too many to count); de/en per label and note.
+- group: people
+  items:
+    - { emoji: "👏", value: "∞", de: Ermutigungen, en: Words of encouragement }
+    - { emoji: "🤩", value: "∞", de: Bewunderer, en: Admirers }
+    - { emoji: "😟", value: "∞", de: Ängstliche Bemerkungen, en: Anxious remarks }
+    - { emoji: "😒", value: "10", de: Neider, en: Envious people }
+    - { emoji: "📸", value: "∞", de: Gruppenfotos, en: Group photos }
+    - emoji: "👋"
+      value: "4"
+      de: Abschiede von derselben Person
+      en: Goodbyes to the same person
+      note: { de: mein Bruder Daniel, en: my brother Daniel }
+    - emoji: "🚶"
+      value: "15"
+      de: Nordic-Walker im Weg
+      en: Nordic walkers in the way
+      note: { de: davon 1 Mann, en: of which 1 man }
+- group: drinks
+  items:
+    - emoji: "🍻"
+      value: "27"
+      de: Biersorten
+      en: Types of beer
+      note: { de: 10 DE · 13 CZ · 3 KG · 1 PL, en: 10 DE · 13 CZ · 3 KG · 1 PL }
+    - { emoji: "🥤", value: "15", de: Kofola, en: Kofola }
+    - { emoji: "🥫", value: "6", de: Cola, en: Cola }
+- group: body
+  items:
+    - emoji: "❤️"
+      value: "150"
+      de: Ø Puls
+      en: Average pulse
+      note: { de: max. 185, en: max 185 }
+    - { emoji: "🤢", value: "3", de: Durchfall, en: Diarrhoea }
+    - { emoji: "😵‍💫", value: "2", de: Nervliche Zusammenbrüche, en: Nervous breakdowns }
+    - { emoji: "🛑", value: "1", de: "Gedanke, die Reise abzubrechen", en: Thought of abandoning the trip }
+- group: road
+  items:
+    - { emoji: "🛂", value: "11", de: Grenzübergänge, en: Border crossings }
+    - emoji: "🌧️"
+      value: "2"
+      de: Abfahrt verschoben
+      en: Departure postponed
+      note: { de: wegen Regen, en: because of rain }
+    - { emoji: "🎵", value: "∞", de: Musiktitel, en: Music tracks }
+    - { emoji: "🎧", value: "6", de: Hörbücher, en: Audiobooks }
+    - { emoji: "🇷🇺", value: "2", de: Russisch-Sprachkurse, en: Russian language courses }
+    - { emoji: "🎶", value: "40", de: Halbtonschritte, en: Semitone steps }
+- group: gear
+  items:
+    - { emoji: "🗜️", value: "0 / 6", de: Kompressorsäcke benutzt, en: Compression sacks used }
+    - { emoji: "💰", value: "4", de: Geldverstecke am Rad, en: Money hiding places on the bike }
+    - { emoji: "🎒", value: "2", de: Packsäcke umgepackt, en: Dry bags repacked }
+    - emoji: "📷"
+      value: "∞"
+      de: Kamera verflucht
+      en: Camera cursed
+      note: { de: Akku leer, en: battery flat }
+- group: other
+  items:
+    - emoji: "😩"
+      de: "Schlimmster Tag: der Tag vor dem ersten geplanten Abfahrtstag"
+      en: "Worst day: the day before the first planned departure day"
