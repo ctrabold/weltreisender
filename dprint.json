@@ -9,6 +9,7 @@
   },
   "excludes": [
     "assets/images",
+    "assets/search-data.json",
     "data/**",
     "layouts/**",
     "public/",

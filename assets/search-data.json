@@ -1,0 +1,29 @@
+[
+{{- /*
+  Search index (overrides the hugo-book asset): text from the Markdown source (.RawContent) instead
+  of the rendered page (.Content/.Plain). Rendering page content here, while other pages render in
+  parallel, made shortcodes with partials (world-map, gallery, charts) fail at random in CI.
+  Shortcodes, images, links and Markdown markers are stripped; link texts stay searchable.
+*/ -}}
+{{- $pages := where .Site.Pages "Kind" "in" (slice "page" "section") -}}
+{{- $pages = where $pages "Params.bookSearchExclude" "!=" true -}}
+{{- $pages = where $pages "RawContent" "!=" "" -}}
+
+{{- range $index, $page := $pages -}}
+{{- $text := $page.RawContent
+  | replaceRE `\{\{[<%][\s\S]*?[%>]\}\}` " "
+  | replaceRE `!\[[^\]]*\]\([^)]*\)` " "
+  | replaceRE `\[([^\]]*)\]\([^)]*\)` "$1"
+  | replaceRE `(?m)^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+` ""
+  | replaceRE `[*_~\x60]+` ""
+  | replaceRE `\{[^}]*icon=[^}]*\}` ""
+  | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- if gt $index 0}},{{end}} {
+  "id": {{ $index | jsonify }},
+  "href": {{ $page.RelPermalink | jsonify }},
+  "title": {{ (partial "docs/title" $page) | jsonify }},
+  "section": {{ (partial "docs/title" $page.Parent) | default $.Site.Title | jsonify }},
+  "content": {{ $text | jsonify }}
+}
+{{- end -}}
+]
