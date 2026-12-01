@@ -1,0 +1,33 @@
+{{- /*
+  Reading list as a cover grid of one group (audiobooks, paperbacks, eBooks), from data/books.yaml.
+  Usage: {{< books group="audio|paperback|ebook" >}} below a Markdown heading of the post (so the
+  heading shows in the table of contents, e.g. `### Hörbücher {#audiobooks}`). Each cover links to
+  the book's Open Library page (no Amazon links).
+  Covers are small local copies (assets/books/<ol>.webp, 240 px wide), so readers' browsers make no
+  third-party requests. A new cover (ol and cover id from data/books.yaml):
+    curl -fsSL "https://covers.openlibrary.org/b/id/<cover>-L.jpg" -o x.jpg
+    magick x.jpg -strip -resize 240x -quality 75 assets/books/<ol>.webp
+  Books without ol get a dummy cover with the title.
+*/ -}}
+{{- $group := .Get "group" }}
+{{- if not (where hugo.Data.books "group" $group) }}{{ errorf "books: unknown group %q in %s (audio, paperback, ebook)" $group .Position }}{{ end }}
+{{- range where hugo.Data.books "group" $group }}
+<ul class="book-shelf">
+  {{- range .items }}
+  <li>
+    {{- if .ol }}
+    {{- $cover := resources.Get (printf "books/%s.webp" .ol) }}
+    {{- if not $cover }}{{ warnf "books: no cover assets/books/%s.webp for %q" .ol .title }}{{ end }}
+    <a href="https://openlibrary.org/works/{{ .ol }}" target="_blank" rel="noopener">
+      {{- with $cover }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy" />{{ end }}
+      <span class="book-shelf-title">{{ .title }}</span>
+      {{- with .author }}<span class="book-shelf-author">{{ . }}</span>{{ end }}
+    </a>
+    {{- else }}
+    {{- /* dummy cover: book icon and title on a plain cover with a spine */}}
+    <span class="book-shelf-none"><svg class="book-icon" aria-hidden="true">{{ partial "docs/icon" "book" }}</svg><span class="book-shelf-title">{{ .title }}</span></span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+{{- end }}

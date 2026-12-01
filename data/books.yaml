@@ -1,0 +1,115 @@
+# Reading list of the trip, shown by {{< books >}} (post 2010-05-05).
+# ol: Open Library work id (link target), cover: Open Library cover id; covers are stored once as
+# assets/books/<ol>.webp (see the shortcode for the download command). No ol = title-only tile.
+# Only books published before the trip ended (May 2010) were matched; unclear ones stay text only.
+- group: audio
+  items:
+    - title: Blutrache
+    - title: Die Wächter
+      author: John Saul
+      ol: OL1729012W
+      cover: 2205872
+    - title: Aqua(tm)
+    - title: Ausgebrannt
+      author: Andreas Eschbach
+      ol: OL33766597W
+      cover: 14549077
+    - title: Die Zunge Europas
+      author: Heinz Strunk
+      ol: OL17321205W
+      cover: 7400192
+    - title: Fleckenteufel
+      author: Heinz Strunk
+      ol: OL17321206W
+      cover: 7400200
+    - title: "Der Weg zum Glück: Sinn im Leben finden"
+      author: Dalai Lama
+      ol: OL14898382W
+      cover: 2205747
+    - title: Russisch lernen mit The Grooves
+    - title: Langenscheidts Sprachkurs Russisch
+- group: paperback
+  items:
+    - title: Working with the Thais
+      author: Henry Holmes
+      ol: OL2612136W
+      cover: 14191933
+    - title: Kiss My Math
+      author: Danica McKellar
+      ol: OL9265769W
+      cover: 9274920
+    - title: Enriched Air Diver Manual
+      author: PADI
+      ol: OL23990998W
+      cover: 13421841
+- group: ebook
+  items:
+    - title: Even Faster Web Sites
+      author: Steve Souders
+      ol: OL15471115W
+      cover: 7262416
+    - title: Version Control with Git
+      author: Jon Loeliger
+      ol: OL15522481W
+      cover: 6755148
+    - title: The ThoughtWorks Anthology
+      author: ThoughtWorks
+      ol: OL19820542W
+      cover: 5540835
+    - title: SQL Antipatterns
+      author: Bill Karwin
+      ol: OL16178433W
+      cover: 8722157
+    - title: Scripted GUI Testing with Ruby
+      author: Ian Dees
+      ol: OL13643908W
+      cover: 3370975
+    - title: The RSpec Book
+      author: David Chelimsky
+      ol: OL15671213W
+      cover: 6683744
+    - title: Release It!
+      author: Michael T. Nygard
+      ol: OL8848832W
+      cover: 743624
+    - title: Pragmatic Project Automation
+      author: Mike Clark
+      ol: OL7811075W
+      cover: 740142
+    - title: "Mac OS X Snow Leopard: The Missing Manual"
+      author: David Pogue
+      ol: OL16133293W
+      cover: 8689945
+    - title: "JavaScript: The Good Parts"
+      author: Douglas Crockford
+      ol: OL9486352W
+      cover: 9245523
+    - title: Everyday Scripting with Ruby
+      author: Brian Marick
+      ol: OL3471500W
+      cover: 743204
+    - title: Confessions of a Public Speaker
+      author: Scott Berkun
+      ol: OL15121056W
+      cover: 7069863
+    - title: Cloud Security and Privacy
+      author: Tim Mather
+      ol: OL15884298W
+      cover: 9632580
+    - title: Beautiful Testing
+      author: Tim Riley
+      ol: OL15449257W
+      cover: 8622072
+    - title: Apprenticeship Patterns
+      author: Dave H. Hoover
+      ol: OL16245067W
+      cover: 8618769
+    - title: Agile Web Development with Rails
+      author: Dave Thomas
+      ol: OL5861185W
+      cover: 6292354
+    - title: 97 Things Every Project Manager Should Know
+      author: Barbee Davis
+      ol: OL16941770W
+      cover: 8727718
+    - title: Neu als Chef

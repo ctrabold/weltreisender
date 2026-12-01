@@ -693,3 +693,88 @@ svg.heading-icon {
 .book-post-terms {
   gap: 0.5em;
 }
+
+/* dummy book cover for books without a cover (light / dark) */
+:root {
+  --book-dummy-cover: #e8e1d3;
+  --book-dummy-spine: #c9bda4;
+  --book-dummy-text: #3d3528;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --book-dummy-cover: #3b4252;
+    --book-dummy-spine: #2e3440;
+    --book-dummy-text: #e5e9f0;
+  }
+}
+
+:root[data-theme="dark"] {
+  --book-dummy-cover: #3b4252;
+  --book-dummy-spine: #2e3440;
+  --book-dummy-text: #e5e9f0;
+}
+
+/* {{< books >}}: reading list as cover grids, like the photo galleries; covers keep their own
+   proportions, titles below; books without a cover get a plain tile with the title */
+.markdown ul.book-shelf {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown ul.book-shelf li {
+  margin: 0;
+}
+
+.book-shelf a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: stretch; /* the theme centres flex items in links */
+  text-decoration: none;
+}
+
+.book-shelf img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+}
+
+.book-shelf-none {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  aspect-ratio: 2 / 3;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 0.5rem 0.5rem 1rem;
+  border-left: 8px solid var(--book-dummy-spine);
+  border-radius: 3px;
+  background: var(--book-dummy-cover);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  color: var(--book-dummy-text);
+  text-align: center;
+}
+
+.book-shelf-none .book-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+  opacity: 0.6;
+}
+
+.book-shelf-title {
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
+.book-shelf-author {
+  color: var(--menu-muted);
+  font-size: 0.75em;
+}
