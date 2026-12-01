@@ -7,6 +7,7 @@ tripProfile.caption = '<strong>{{ .km }} km</strong> ridden with ↗ <strong>{{ 
 tripProfile.hint = 'Click the curve to open the day I was there.'
 tagPhotos = 'Pictures'
 tagPosts = 'Posts'
+toc.page = 'Contents' # table of contents inside a page ({{< toc >}})
 photos = 'photos'
 datasheet.title = 'Day data'
 datasheet.day = 'Day of the trip'

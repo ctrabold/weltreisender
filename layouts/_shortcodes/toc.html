@@ -1,0 +1,12 @@
+{{- /*
+  Table of contents inside the page, e.g. at the top of a long post: always visible, while the
+  theme's right column (same entries) hides on screens below 56rem. Made by Hugo from the headings
+  (markup.tableOfContents levels in hugo.toml), so it never goes stale. Usage: {{< toc >}}
+  Hugo fills .TableOfContents in after the shortcode ran, so it is passed on unchanged; the right
+  column (docs/toc partial) drops its copy of the id TableOfContents instead.
+*/ -}}
+{{- $label := i18n "toc.page" }}
+<div class="book-page-toc" role="navigation" aria-label="{{ $label }}">
+  <strong>{{ $label }}</strong>
+  {{ .Page.TableOfContents }}
+</div>
