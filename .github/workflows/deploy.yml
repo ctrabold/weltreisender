@@ -56,6 +56,16 @@ jobs:
             grep -qF "<title>$title" "$2/index.html" \
               || { echo "::error::$2/index.html is not the homepage '$title'"; exit 1; }
           done
+      - name: Check search index
+        # assets/search-data.json is a template: the build passes even if it writes broken JSON,
+        # and search then fails silently in the browser
+        run: |
+          for lang in de en; do
+            f=$(find public -maxdepth 1 -name "$lang.search-data*.json" | head -n 1)
+            [ -n "$f" ] || { echo "::error::no search index for '$lang' in public/"; exit 1; }
+            jq -e 'type == "array" and length > 0' "$f" >/dev/null \
+              || { echo "::error::$f is not a JSON list of pages"; exit 1; }
+          done
       - name: Upload artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
