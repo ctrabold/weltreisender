@@ -26,4 +26,6 @@ assets/2009-2010/
 
 # temporary to avoid accidential commits
 *.jpg
+# share preview cards (og:image) belong to the site, unlike photo originals
+!static/social/*.jpg
 *.jpeg
