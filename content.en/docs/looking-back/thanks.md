@@ -14,4 +14,6 @@ A huge thank you to my dear friends and family for all their support!
 
 To my family, to my friends old and new, and to all the wonderful people I was lucky enough to meet and get to know along the way.
 
-And to you, for riding along! If you enjoyed the journey, you can [buy me a tea for the next stage](https://ko-fi.com/ctrabold) 🍵
+And thanks to you, for riding along!
+
+If you enjoyed the journey, you can [buy me a tea for the next stage](https://ko-fi.com/ctrabold) 🍵
