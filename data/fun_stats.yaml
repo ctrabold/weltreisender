@@ -15,9 +15,9 @@
       note: { de: mein Bruder Daniel, en: my brother Daniel }
     - emoji: "🚶"
       value: "15"
-      de: Nordic-Walker im Weg
-      en: Nordic walkers in the way
-      note: { de: davon 1 Mann, en: of which 1 man }
+      de: Nordic-Walker auf dem Radweg
+      en: Nordic walkers on the cycle path
+      note: { de: sehr freundlich, en: very friendly }
 - group: drinks
   items:
     - emoji: "🍻"
@@ -25,7 +25,11 @@
       de: Biersorten
       en: Types of beer
       note: { de: 10 DE · 13 CZ · 3 KG · 1 PL, en: 10 DE · 13 CZ · 3 KG · 1 PL }
-    - { emoji: "🥤", value: "15", de: Kofola, en: Kofola }
+    - emoji: "🥤"
+      value: "15"
+      de: Kofola
+      en: Kofola
+      note: { de: tschechische Kräuter-Cola, en: Czech herbal cola }
     - { emoji: "🥫", value: "6", de: Cola, en: Cola }
 - group: body
   items:
@@ -34,7 +38,7 @@
       de: Ø Puls
       en: Average pulse
       note: { de: max. 185, en: max 185 }
-    - { emoji: "🤢", value: "3", de: Durchfall, en: Diarrhoea }
+    - { emoji: "🏃💨", value: "3", de: Montezumas Rache, en: The runs }
     - { emoji: "😵‍💫", value: "2", de: Nervliche Zusammenbrüche, en: Nervous breakdowns }
     - { emoji: "🛑", value: "1", de: "Gedanke, die Reise abzubrechen", en: Thought of abandoning the trip }
 - group: road

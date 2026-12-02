@@ -13,12 +13,13 @@
 <article class="markdown book-article">
   <h1 class="book-title">{{ i18n "terms.title" }}</h1>
   {{- range $group := slice
-    (dict "title" (i18n "terms.categories") "terms" site.Taxonomies.categories.Alphabetical)
-    (dict "title" (i18n "terms.countries") "terms" $countries)
-    (dict "title" (i18n "terms.places") "terms" $places)
+    (dict "id" "categories" "title" (i18n "terms.categories") "terms" site.Taxonomies.categories.Alphabetical)
+    (dict "id" "countries" "title" (i18n "terms.countries") "terms" $countries)
+    (dict "id" "places" "title" (i18n "terms.places") "terms" $places)
   }}
   {{- with $group.terms }}
-  <h2>{{ $group.title }}</h2>
+  {{- /* anchors are the same in both languages, e.g. /tags/#countries */}}
+  <h2 id="{{ $group.id }}">{{ $group.title }}<a class="anchor" href="#{{ $group.id }}" aria-label="{{ partial "docs/text/i18n" "Link" }}"></a></h2>
   <ul class="book-term-list">
     {{- range . }}
     <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> <span class="book-term-count">{{ .Count }}</span></li>
