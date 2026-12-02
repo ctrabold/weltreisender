@@ -1341,3 +1341,147 @@ svg.heading-icon {
     margin-inline-end: 0;
   }
 }
+
+/* print: only what makes sense on paper */
+@media print {
+  /* URLs: the theme prints every link's address; only external links in the text keep it
+     (data-print-url, layouts/_markup/render-link.html), in small type */
+  a::after {
+    content: none !important;
+  }
+
+  .markdown a[data-print-url]::after {
+    content: " (" attr(data-print-url) ")" !important;
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+
+  /* navigation and controls do nothing on paper */
+  .book-prev-next,
+  .book-page-toc,
+  .leaflet-control-container,
+  .fortune-draw,
+  .anchor {
+    display: none !important;
+  }
+
+  .book-elevation > summary {
+    list-style: none;
+  }
+
+  .book-elevation > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* nothing splits across two pages; headings stay with their text */
+  img,
+  figure,
+  .leaflet-container,
+  .book-elevation,
+  .ds-facts > div,
+  .say,
+  .fortune-slips li,
+  .chapter-card,
+  .book-shelf li,
+  .fun-stats li {
+    break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  /* photos in the text (span.photo, render-image hook) at most half a page high, so text and
+     pictures alternate; avatars, covers and gallery thumbnails keep their size */
+  .markdown .photo > img {
+    max-height: 120mm;
+    width: auto;
+    max-width: 100%;
+  }
+}
+
+/* print: the day datasheet condensed to a few lines (small type, thin lines, one row per group) */
+@media print {
+  .book-datasheet {
+    font-size: 8.5pt;
+    line-height: 1.35;
+  }
+
+  .book-datasheet .ds-title {
+    margin: 0.4rem 0 0.3rem;
+    font-size: 9.5pt;
+  }
+
+  .book-datasheet .ds-hero {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .book-datasheet .ds-hero > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .book-datasheet .ds-card,
+  .book-datasheet .ds-facts > div {
+    gap: 0.4rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.3rem;
+    background: none;
+  }
+
+  .book-datasheet .ds-country {
+    font-size: 10pt;
+  }
+
+  .book-datasheet .ds-flag,
+  .book-datasheet .ds-icon {
+    font-size: 1.4rem;
+  }
+
+  .book-datasheet .ds-temp {
+    font-size: 10pt;
+  }
+
+  .book-datasheet .ds-rose {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .book-datasheet .ds-progress {
+    margin: 0.4rem 0;
+  }
+
+  .book-datasheet .ds-bar,
+  .book-datasheet .ds-bar span {
+    height: 0.3rem;
+  }
+
+  .book-datasheet .ds-track {
+    padding-top: 0.9rem;
+  }
+
+  .book-datasheet .ds-bike {
+    font-size: 0.85rem;
+  }
+
+  .book-datasheet .ds-facts {
+    grid-template-columns: none;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    gap: 0.4rem;
+    margin: 0.4rem 0;
+  }
+
+  .book-datasheet .ds-facts dd.ds-mood,
+  .book-datasheet .ds-emoji {
+    font-size: 1.3rem;
+  }
+
+  .book-datasheet .ds-source {
+    font-size: 7pt;
+  }
+}

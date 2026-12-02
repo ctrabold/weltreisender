@@ -1,0 +1,18 @@
+{{- /* copy of the hugo-book hook (theme c3319fd), plus data-print-url: external links whose text is
+     not already the address carry it, and only those print their URL (custom.css, @media print) */ -}}
+{{- $destination := .Destination -}}
+
+{{- if .Page.Param "BookPageLinks" | default false -}}
+{{- with .Page.GetPage $destination -}}
+  {{- $.Page.Store.Add "bookLinks" (slice .Page) -}}
+  {{-  .Page.Store.Add "bookBacklinks" (slice $.Page) -}}
+{{- end -}}
+{{- end -}}
+
+{{- if .Page.Site.Params.BookPortableLinks -}}
+  {{- $destination = partial "docs/links/portable-link" . -}}
+{{- end -}}
+{{- $text := .Text | plainify | strings.TrimSpace -}}
+{{- $printURL := and (findRE `^https?://` .Destination) (ne (strings.TrimSuffix "/" $text) (strings.TrimSuffix "/" .Destination)) -}}
+<a href="{{ $destination | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}{{ if $printURL }} data-print-url="{{ .Destination }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /**/ -}}
