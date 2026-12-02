@@ -51,6 +51,13 @@ title = 'Christian Trabold - Travel Blog - World Traveller'
   params = { bookIcon = 'image' }
 
 [[languages.en.menus.after]]
+  name = 'Books'
+  title = 'Books' # menu label instead of the post's date title
+  pageRef = '/docs/2010/05/2010-05-05' # reading list of the trip
+  weight = 8
+  params = { bookIcon = 'book' }
+
+[[languages.en.menus.after]]
   name = 'Data'
   pageRef = '/data'
   weight = 9
@@ -62,6 +69,13 @@ title = 'Christian Trabold - Travel Blog - World Traveller'
   pageRef = '/tags'
   weight = 10
   params = { bookIcon = 'tag' }
+
+[[languages.en.menus.after]]
+  name = 'FAQ'
+  title = 'FAQ' # menu label instead of the post's date title
+  pageRef = '/docs/2010/05/2010-05-02b' # travel FAQ, fun facts and sayings
+  weight = 11
+  params = { bookIcon = 'forum' }
 
 [[languages.en.menus.after]]
   name = 'Website'
@@ -113,6 +127,13 @@ title = 'Christian Trabold - Travel Blog - World Traveller'
   params = { bookIcon = 'image' }
 
 [[menu.after]]
+  name = 'Bücher'
+  title = 'Bücher' # menu label instead of the post's date title
+  pageRef = '/docs/2010/05/2010-05-05' # Leseliste der Reise
+  weight = 8
+  params = { bookIcon = 'book' }
+
+[[menu.after]]
   name = 'Daten'
   pageRef = '/daten'
   weight = 9
@@ -124,6 +145,13 @@ title = 'Christian Trabold - Travel Blog - World Traveller'
   pageRef = '/tags'
   weight = 10
   params = { bookIcon = 'tag' }
+
+[[menu.after]]
+  name = 'FAQ'
+  title = 'FAQ' # menu label instead of the post's date title
+  pageRef = '/docs/2010/05/2010-05-02b' # Reise-FAQ, Spaß-Fakten und Sprüche
+  weight = 11
+  params = { bookIcon = 'forum' }
 
 [[menu.after]]
   name = 'Website'
