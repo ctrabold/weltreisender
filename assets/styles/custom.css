@@ -1485,3 +1485,30 @@ svg.heading-icon {
     font-size: 7pt;
   }
 }
+
+/* photos in the text: wrapper for the print watermark (render-image hook) */
+.photo {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+@media print {
+  /* small © watermark in the lower right corner of each photo */
+  .photo::after {
+    position: absolute;
+    right: 0.6em;
+    bottom: 0.5em;
+    color: #fff;
+    content: "© Christian Trabold";
+    font-size: 8pt;
+    opacity: 0.85;
+    text-shadow: 0 0 2px rgb(0 0 0 / 80%);
+  }
+
+  /* third-party lyrics stay online only (no print licence): song and its heading */
+  figure.lyrics,
+  .markdown h2:has(+ figure.lyrics) {
+    display: none;
+  }
+}
