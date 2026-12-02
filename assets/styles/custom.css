@@ -1313,3 +1313,15 @@ svg.heading-icon {
     color: inherit;
   }
 }
+
+/* mobile: the header with the burger menu stays at the top while scrolling */
+@media screen and (max-width: 56rem) {
+  .book-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gray-200);
+    background: var(--body-background);
+  }
+}
