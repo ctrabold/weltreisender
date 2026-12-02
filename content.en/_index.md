@@ -10,19 +10,18 @@ disable_comments: true
 
 ## I travelled…
 
-> [!NOTE]
->
->> **🎶 I travelled through light**
->>
->> Essil on erifet al Essil on Essil on eriftel al Essil on
->>
->> I travelled through light I travelled through light;
->>
->> I am not afraid In this lake of souls In this lake of souls,
->>
->> I lose all fear
->>
->> – [Untitled (Popplagið) 8 Sigur Ros](https://soundcloud.com/sigur-ros/sigur-ros-untitled8)
+{{< lyrics song="Untitled 8 (Popplagið)" by="Sigur Rós" link="https://soundcloud.com/sigur-ros/sigur-ros-untitled8" >}}
+Essil on erifet al
+Essil on
+Essil on eriftel al
+Essil on
+I travelled through light
+I travelled through light
+I am not afraid
+In this lake of souls
+In this lake of souls
+I lose all fear
+{{< /lyrics >}}
 
 ## Trip Profile
 

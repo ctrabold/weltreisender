@@ -1162,3 +1162,24 @@ svg.heading-icon {
   display: inline-block;
   min-height: 1.5rem;
 }
+
+/* {{< lyrics >}}: song lyrics as a centred poem, credit below */
+.markdown figure.lyrics {
+  max-width: 30rem;
+  margin: 1.5rem auto 2rem;
+  text-align: center;
+}
+
+.markdown .lyrics-lines {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2em;
+  font-style: italic;
+  line-height: 1.85;
+}
+
+.markdown figure.lyrics figcaption {
+  margin-top: 1rem;
+  color: var(--menu-muted);
+  font-size: 0.85em;
+}

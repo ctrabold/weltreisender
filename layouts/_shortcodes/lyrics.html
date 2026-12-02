@@ -1,0 +1,19 @@
+{{- /*
+  Song lyrics set like a poem: centred, italic serif, one line per line of the song, the song
+  as a quiet credit below. Plain text inside (one line = one line on the page), no box.
+  Usage: {{< lyrics song="Untitled 8 (Popplagið)" by="Sigur Rós" link="https://…" >}}
+  I travelled through light
+  I lose all fear
+  {{< /lyrics >}}
+*/ -}}
+{{- $lines := slice }}
+{{- range split (.Inner | strings.TrimSpace) "\n" }}{{ $lines = $lines | append (strings.TrimSpace .) }}{{ end }}
+<figure class="lyrics">
+  <p class="lyrics-lines">
+    {{- range $i, $l := $lines }}{{ if $i }}<br>{{ end }}{{ $l }}{{ end -}}
+  </p>
+  <figcaption><span aria-hidden="true">🎶 </span>
+    {{- with .Get "link" }}<a href="{{ . }}">{{ $.Get "song" }}</a>{{ else }}{{ .Get "song" }}{{ end }}
+    {{- with .Get "by" }} · {{ . }}{{ end -}}
+  </figcaption>
+</figure>
