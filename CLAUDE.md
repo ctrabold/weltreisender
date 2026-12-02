@@ -102,7 +102,8 @@ CI (`deploy.yml`) and local development both use Hugo `0.169`; use current APIs 
   photo appears once). One lightbox runs across all groups of a tag page; a post's own grids
   are separate lightboxes. `{{< photo-overview tags="…" >}}`
   (`content/bilder.md`, `content.en/pictures.md`) shows one tile per country. All grids render
-  via `docs/gallery-grid`. Flickr links are replaced by internal ones (record: `flickr-ref.txt`);
+  via `docs/gallery-grid`. Flickr links are replaced by internal ones (record in git history:
+  `git show b253445:flickr-ref.txt`);
   only `rueckblick/erfahrungen.md` and other users' photos still point to Flickr.
 - Trips ("books"): `[[params.trips]]` in `hugo.toml` groups diary posts by month (`from`/`to`
   `'YYYY-MM'`, inclusive; `docs/trip-key` partial, `trip_key()` in `build_routes.py`). Day counter,
