@@ -4,7 +4,8 @@
   - saying two
   {{< /fortune >}}
   Shows every saying as a paper slip in a grid. With JavaScript, a cookie button above draws a
-  random saying (no repeats until all were drawn) onto a large slip; screen readers hear it
+  random saying (no repeats until all were drawn) onto a large slip, and once, on the 10th
+  cookie, the easter egg (i18n fortune.egg); screen readers hear it
   (aria-live). Without JavaScript the draw area stays hidden and only the grid shows.
 */ -}}
 {{- $list := .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
@@ -16,6 +17,10 @@
       <span class="fortune-label" data-again="{{ i18n "fortune.again" }}">{{ i18n "fortune.crack" }}</span>
     </button>
     <p class="fortune-slip" id="{{ $id }}-slip" aria-live="polite" hidden></p>
+    {{- /* easter egg on the 10th cookie: the biscuits from the pass in Kyrgyzstan (27 Aug 2009) */}}
+    {{- with site.GetPage "/docs/2009/08/2009-08-27" }}
+    <template class="fortune-egg">{{ i18n "fortune.egg" (dict "url" .RelPermalink) | safeHTML }}</template>
+    {{- end }}
   </div>
   <div class="fortune-slips">{{ $list }}</div>
 </div>
@@ -27,11 +32,18 @@
     const label = box.querySelector(".fortune-label");
     const slip = box.querySelector(".fortune-slip");
     const items = [...box.querySelectorAll(".fortune-slips li")];
+    const egg = box.querySelector(".fortune-egg");
     let bag = [];
+    let opened = 0;
     draw.hidden = false;
     button.addEventListener("click", () => {
-      if (!bag.length) bag = items.map((_, i) => i).sort(() => Math.random() - 0.5);
-      slip.innerHTML = items[bag.pop()].innerHTML;
+      opened += 1;
+      if (opened === 10 && egg) {
+        slip.innerHTML = egg.innerHTML; // once, the 10th cookie is the special one
+      } else {
+        if (!bag.length) bag = items.map((_, i) => i).sort(() => Math.random() - 0.5);
+        slip.innerHTML = items[bag.pop()].innerHTML;
+      }
       slip.hidden = false;
       slip.classList.remove("fortune-open");
       void slip.offsetWidth; // restart the unfold animation

@@ -1512,3 +1512,103 @@ svg.heading-icon {
     display: none;
   }
 }
+
+/* fortune cookie button: bigger and playful, with a slowly shimmering golden border; the cookie
+   wobbles on hover. Motion only for readers who have not asked for less */
+.fortune-cookie {
+  padding: 0.7rem 1.6rem 0.7rem 1.2rem;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--fortune-paper), var(--fortune-paper)) padding-box,
+    linear-gradient(110deg, #b8862b, #ffe9a8, #c9962b, #f5d27a, #b8862b) border-box;
+  background-size:
+    100% 100%,
+    300% 100%;
+  box-shadow: 0 2px 8px rgb(201 150 43 / 30%);
+  font-size: 1.15em;
+  font-weight: 600;
+}
+
+.fortune-cookie .fortune-cookie-icon {
+  font-size: 2.4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fortune-cookie {
+    animation: fortune-shimmer 4s linear infinite;
+  }
+
+  .fortune-cookie:hover .fortune-cookie-icon,
+  .fortune-cookie:focus-visible .fortune-cookie-icon {
+    animation: fortune-wobble 0.5s ease-in-out;
+  }
+}
+
+/* the label stays on one line where there is room; very narrow screens may wrap it */
+@media (min-width: 30rem) {
+  .fortune-cookie {
+    white-space: nowrap;
+  }
+}
+
+/* hover and keyboard focus: the border stays golden and shimmers faster, with a golden glow */
+.fortune-cookie:hover,
+.fortune-cookie:focus-visible {
+  border-color: transparent;
+  box-shadow: 0 0 14px rgb(232 184 75 / 55%);
+}
+
+/* on hover a bright spot of light circles the golden border (conic gradient, angle animated via
+   @property); browsers without @property show the still golden border */
+@property --fortune-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.fortune-cookie:hover,
+.fortune-cookie:focus-visible {
+  background:
+    linear-gradient(var(--fortune-paper), var(--fortune-paper)) padding-box,
+    conic-gradient(
+        from var(--fortune-angle),
+        #b8862b,
+        #d9a843 55%,
+        #fff7d6 70%,
+        #d9a843 85%,
+        #b8862b
+      )
+      border-box;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fortune-cookie:hover,
+  .fortune-cookie:focus-visible {
+    animation: fortune-orbit 1.6s linear infinite;
+  }
+}
+
+@keyframes fortune-orbit {
+  to {
+    --fortune-angle: 360deg;
+  }
+}
+
+@keyframes fortune-shimmer {
+  to {
+    background-position:
+      0 0,
+      300% 0;
+  }
+}
+
+@keyframes fortune-wobble {
+  25% {
+    transform: rotate(-12deg);
+  }
+
+  75% {
+    transform: rotate(10deg);
+  }
+}

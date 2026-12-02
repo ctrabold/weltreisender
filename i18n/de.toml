@@ -11,8 +11,9 @@ tagPosts = 'Beiträge'
 toc.page = 'Inhalt' # table of contents inside a page ({{< toc >}})
 say.question = 'Frage:' # speech bubbles ({{< say q >}}), read by screen readers only
 say.answer = 'Antwort:'
-fortune.crack = 'Glückskeks knacken' # fortune cookie button ({{< fortune >}})
-fortune.again = 'Noch einer'
+fortune.crack = 'Reise-Glückskeks öffnen' # fortune cookie button ({{< fortune >}})
+fortune.again = 'Noch einen Glückskeks öffnen'
+fortune.egg = 'Ein ganz besonderer Glückskeks: <a href="{{ .url }}">VitalGebäck mit Sonnenblumenkernen</a> – von zwei Frauen aus Deutschland, auf einem Pass in Kirgistan. Er hat mir jeden Pass versüßt.' # easter egg on the 10th cookie (post 2009-08-27)
 hero.title = 'Ein Jahr mit dem Fahrrad<br>von Deutschland nach Singapur' # homepage intro ({{< hero >}})
 hero.lead = '2009–2010. Mein Reisetagebuch – so wie ich es damals unterwegs geschrieben habe: bewusst ungekürzt, auch wenn ich vieles heute anders sehe.'
 hero.imgAlt = 'Geschwungene Sanddünen neben einer Wüstenstraße in China, rechts ein Radfahrer'
