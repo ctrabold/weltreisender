@@ -1,0 +1,13 @@
+{{- /*
+  Homepage intro: photo, headline and lead (i18n hero.*). In print, headline and lead come first
+  and the photo follows (custom.css, @media print).
+  Usage: {{< hero img="/images/2009/10/18/4084405010.webp" >}}
+*/ -}}
+{{- $img := resources.Get (strings.TrimPrefix "/" (replaceRE `\.(jpe?g|png)$` ".webp" (.Get "img"))) }}
+<section class="hero" aria-labelledby="hero-title">
+  {{- with $img }}
+  <img class="hero-img" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "hero.imgAlt" }}" fetchpriority="high" />
+  {{- end }}
+  <h2 id="hero-title" class="hero-title">{{ i18n "hero.title" | safeHTML }}</h2>
+  <p class="hero-lead">{{ i18n "hero.lead" }}</p>
+</section>

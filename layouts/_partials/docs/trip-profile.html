@@ -105,6 +105,7 @@
       "km" (lang.FormatNumber 0 $total) "ascent" (lang.FormatNumber 0 $ascent)
       "everest" (lang.FormatNumber 1 (div (float $ascent) 8849.0))
       "highest" (lang.FormatNumber 0 $maxEle) "place" $place) | safeHTML }}
+    {{- with .more }}{{ with site.GetPage . }}. {{ i18n "tripProfile.more" (dict "url" .RelPermalink) | safeHTML }}{{ end }}{{ end }}
     <br>{{ i18n "tripProfile.hint" }}</small>
   </figcaption>
 </figure>

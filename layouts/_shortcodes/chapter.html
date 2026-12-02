@@ -1,0 +1,13 @@
+{{- /*
+  One chapter card for the homepage: title (`title`, else the page's link title) linked to the page, a short
+  description (Markdown inside) and an optional time label (`when`). Cards that follow each other
+  form a vertical timeline (CSS :has).
+  Usage: {{< chapter page="/docs/2009" title="2009" when="Mai – Dez. 2009" >}}Es geht los!{{< /chapter >}}
+*/ -}}
+{{- $p := site.GetPage (.Get "page") }}
+{{- if not $p }}{{ errorf "chapter: no page %q in %s" (.Get "page") .Position }}{{ end }}
+<a class="chapter-card" href="{{ $p.RelPermalink }}">
+  {{- with .Get "when" }}<span class="chapter-when">{{ . }}</span>{{ end }}
+  <span class="chapter-title">{{ .Get "title" | default $p.LinkTitle }}</span>
+  <span class="chapter-text">{{ .Inner | strings.TrimSpace | .Page.RenderString }}</span>
+</a>

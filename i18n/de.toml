@@ -4,6 +4,7 @@ location.plusCode = 'Plus Code'
 elevationProfile = 'Höhenprofil'
 tripProfile.aria = 'Höhenprofil aller Radetappen der Reise. Jede Etappe ist ein Link zum Tagebucheintrag.'
 tripProfile.caption = '<strong>{{ .km }} km</strong> insgesamt mit ↗ <strong>{{ .ascent }} m</strong> Aufstieg (≈ {{ .everest }}× Mount Everest). Höchster Punkt <strong>{{ .highest }} m</strong> am {{ with .place }} {{ . }}{{ end }}'
+tripProfile.more = 'Noch mehr Zahlen zur Reise gibt es auf der <a href="{{ .url }}">Daten-Seite</a>.'
 tripProfile.hint = 'Klick auf die Kurve öffnet den Tag, an dem ich dort war.'
 tagPhotos = 'Bilder'
 tagPosts = 'Beiträge'
@@ -12,6 +13,9 @@ say.question = 'Frage:' # speech bubbles ({{< say q >}}), read by screen readers
 say.answer = 'Antwort:'
 fortune.crack = 'Glückskeks knacken' # fortune cookie button ({{< fortune >}})
 fortune.again = 'Noch einer'
+hero.title = 'Ein Jahr mit dem Fahrrad<br>von Deutschland nach Singapur' # homepage intro ({{< hero >}})
+hero.lead = '2009–2010. Mein Reisetagebuch – so wie ich es damals unterwegs geschrieben habe: bewusst ungekürzt, auch wenn ich vieles heute anders sehe.'
+hero.imgAlt = 'Geschwungene Sanddünen neben einer Wüstenstraße in China, rechts ein Radfahrer'
 photos = 'Fotos'
 datasheet.title = 'Tagesdaten'
 datasheet.day = 'Tag der Reise'

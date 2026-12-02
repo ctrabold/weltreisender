@@ -4,6 +4,7 @@ location.plusCode = 'Plus Code'
 elevationProfile = 'Elevation profile'
 tripProfile.aria = 'Height profile of all bike rides of the trip. Every stage links to its diary entry.'
 tripProfile.caption = '<strong>{{ .km }} km</strong> ridden with ↗ <strong>{{ .ascent }} m</strong> ascent (≈ {{ .everest }}× Mount Everest). Highest point <strong>{{ .highest }} m</strong> on {{ with .place }} {{ . }}{{ end }}'
+tripProfile.more = 'There are more numbers from the trip on the <a href="{{ .url }}">data page</a>.'
 tripProfile.hint = 'Click the curve to open the day I was there.'
 tagPhotos = 'Pictures'
 tagPosts = 'Posts'
@@ -12,6 +13,9 @@ say.question = 'Question:' # speech bubbles ({{< say q >}}), read by screen read
 say.answer = 'Answer:'
 fortune.crack = 'Crack a fortune cookie' # fortune cookie button ({{< fortune >}})
 fortune.again = 'Another one'
+hero.title = 'A year by bike<br>from Germany to Singapore' # homepage intro ({{< hero >}})
+hero.lead = '2009–2010. My travel diary – just as I wrote it on the road back then: deliberately unabridged, even though I see many things differently today.'
+hero.imgAlt = 'Sweeping sand dunes beside a desert road in China, a cyclist on the right'
 photos = 'photos'
 datasheet.title = 'Day data'
 datasheet.day = 'Day of the trip'

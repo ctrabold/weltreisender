@@ -8,6 +8,8 @@ nodateline: true
 disable_comments: true
 ---
 
+{{< hero img="/images/2009/10/18/4084405010.webp" >}}
+
 ## I travelled…
 
 {{< lyrics song="Untitled 8 (Popplagið)" by="Sigur Rós" link="https://soundcloud.com/sigur-ros/sigur-ros-untitled8" >}}
@@ -23,60 +25,22 @@ In this lake of souls
 I lose all fear
 {{< /lyrics >}}
 
-## Trip Profile
+## About this book
 
-{{< trip-profile >}}
+This book is an invitation: hop on and ride along. For a whole year, through twelve countries – from the hills of the Main valley via freezing desert nights in China to far more than one night in Bangkok. With pandas, temples wrapped in tree roots, a paradise of fruit and an awful lot of tea.
 
-## Why this book
+I wrote these texts on the road, in the evening in my tent, in a hostel or in an internet café somewhere between two stages. They're unpolished and at times rather personal.
 
-This book is about me. It's for you.
-
-There are hundreds of books about cycle touring, travelling around the world and other crazy things. Read them all and let them inspire you.
-
-When I tell people about my journey, many of them think I'm somehow special and that I've done something special that nobody can ever take away from me, and so on.
-
-I don't really get on with words like 'special' or this idea of 'taking away'. All I can tell you is that at some point I could picture what I'm doing, and then I did it. Because somewhere - deep down - I'd always wanted to.
-
-The hardest part for me was accepting the decision itself and letting go of old thoughts and beliefs.
-
-With this book I want to give you strength, so that you make the most of the fantastic opportunity you may have been given.
-
-With this book I want to speak to you and give you the courage to believe in what may still seem impossible to you right now.
-
-To give you clarity: to ignore the others who talk your ear off with their well-meant advice, and to listen to your own inner wish.
-
-And if all that sounds too esoteric for you, then this book is also a nice way to come along on the journey with me.
-
-Because it really was a laugh, and far more entertaining than I'd expected.
-
-## Disclaimer
-
-> [!IMPORTANT]
-> **Important**
-> I wrote these texts more than 15 years ago.
-> They are very personal and have deliberately been left unabridged.
-> Just as I wrote them back then.
-> Many of my views and opinions have changed considerably since.
+And the trip was a lot more fun and far more entertaining than I'd expected. Enjoy the ride! [_Let’s go!_]({{< relref "/docs/preparation/before-departure" >}})
 
 ## How this book is structured
 
-{{% steps %}}
+{{< chapter page="/docs/2007" when="Sept 2007" >}}The test ride to Budapest, 2007{{< /chapter >}}
+{{< chapter page="/docs/preparation/before-departure" title="Preparation" when="Spring 2009" >}}Checklists, paperwork, worries and doubts{{< /chapter >}}
+{{< chapter page="/docs/2009" when="May – Dec 2009" >}}The year of setting off{{< /chapter >}}
+{{< chapter page="/docs/2010" when="Jan – May 2010" >}}The year of arrival{{< /chapter >}}
+{{< chapter page="/docs/looking-back/moving-on" title="Looking Back" when="After the trip" >}}What happened, what comes next{{< /chapter >}}
 
-1. ## [Preparations before the trip]({{< ref "docs/preparation/before-departure" >}})
+## Trip Profile
 
-   Checklists, paperwork, and also worries, risk lists and doubts
-
-2. ## [2009 - The Year of Setting Off]({{< ref "docs/2009" >}})
-
-   Here we go! I set off
-
-3. ## [2010 - The Year of Arrival]({{< ref "docs/2010" >}})
-
-   The arrival and the journey to get there
-
-4. ## [Looking Back]({{< ref "docs/looking-back/experiences" >}})
-
-   What happened. What comes next…
-   {{% /steps %}}
-
-[Let's go 🚴‍♂️💨!!]({{< ref "docs/preparation/before-departure" >}})
+{{< trip-profile more="/data" >}}

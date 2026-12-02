@@ -1,6 +1,7 @@
 {{/*
   Height profile of all bike rides of the trip; every part of the curve links to its post.
-  Usage: {{< trip-profile [trip="budapest"] >}}
+  Usage: {{< trip-profile [trip="budapest"] [more="/daten"] >}}
   trip: key of site.Params.trips, default site.Params.defaultTrip
+  more: page whose link follows the caption ("more numbers on the data page")
 */}}
-{{ partial "docs/trip-profile" (dict "pages" site.RegularPages "trip" (.Get "trip")) }}
+{{ partial "docs/trip-profile" (dict "pages" site.RegularPages "trip" (.Get "trip") "more" (.Get "more")) }}
