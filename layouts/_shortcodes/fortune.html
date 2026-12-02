@@ -1,0 +1,44 @@
+{{- /*
+  Sayings as fortune cookies: wraps a Markdown list. {{< fortune >}}
+  - saying one
+  - saying two
+  {{< /fortune >}}
+  Shows every saying as a paper slip in a grid. With JavaScript, a cookie button above draws a
+  random saying (no repeats until all were drawn) onto a large slip; screen readers hear it
+  (aria-live). Without JavaScript the draw area stays hidden and only the grid shows.
+*/ -}}
+{{- $list := .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+{{- $id := printf "fortune-%d" .Ordinal }}
+<div class="fortune" id="{{ $id }}">
+  <div class="fortune-draw" hidden>
+    <button type="button" class="fortune-cookie" aria-controls="{{ $id }}-slip">
+      <span class="fortune-cookie-icon" aria-hidden="true">🥠</span>
+      <span class="fortune-label" data-again="{{ i18n "fortune.again" }}">{{ i18n "fortune.crack" }}</span>
+    </button>
+    <p class="fortune-slip" id="{{ $id }}-slip" aria-live="polite" hidden></p>
+  </div>
+  <div class="fortune-slips">{{ $list }}</div>
+</div>
+{{- if not (.Page.Scratch.Get "fortuneScript") }}{{ .Page.Scratch.Set "fortuneScript" true }}
+<script>
+  document.querySelectorAll(".fortune").forEach((box) => {
+    const draw = box.querySelector(".fortune-draw");
+    const button = box.querySelector(".fortune-cookie");
+    const label = box.querySelector(".fortune-label");
+    const slip = box.querySelector(".fortune-slip");
+    const items = [...box.querySelectorAll(".fortune-slips li")];
+    let bag = [];
+    draw.hidden = false;
+    button.addEventListener("click", () => {
+      if (!bag.length) bag = items.map((_, i) => i).sort(() => Math.random() - 0.5);
+      slip.innerHTML = items[bag.pop()].innerHTML;
+      slip.hidden = false;
+      slip.classList.remove("fortune-open");
+      void slip.offsetWidth; // restart the unfold animation
+      slip.classList.add("fortune-open");
+      button.classList.add("fortune-cracked");
+      label.textContent = label.dataset.again;
+    });
+  });
+</script>
+{{- end }}

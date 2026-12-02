@@ -999,3 +999,138 @@ svg.heading-icon {
   color: inherit;
   text-decoration: underline;
 }
+
+/* {{< fortune >}}: sayings as fortune cookie slips; a cookie button draws one at random */
+:root {
+  --fortune-paper: #fffaf0;
+  --fortune-edge: #e8dcc0;
+  --fortune-ink: #3d3528;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fortune-paper: #3f3a2f;
+    --fortune-edge: #5a5242;
+    --fortune-ink: #f0e9da;
+  }
+}
+
+:root[data-theme="dark"] {
+  --fortune-paper: #3f3a2f;
+  --fortune-edge: #5a5242;
+  --fortune-ink: #f0e9da;
+}
+
+/* hidden until the script runs (display: flex would override the hidden attribute) */
+.fortune-draw[hidden] {
+  display: none;
+}
+
+.fortune-draw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.fortune-cookie {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid var(--fortune-edge);
+  border-radius: 2rem;
+  background: var(--fortune-paper);
+  color: var(--fortune-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.fortune-cookie:hover,
+.fortune-cookie:focus-visible {
+  border-color: var(--color-link);
+}
+
+.fortune-cookie-icon {
+  display: inline-block;
+  font-size: 1.8rem;
+  line-height: 1;
+  transition: transform 0.3s;
+}
+
+.fortune-cookie.fortune-cracked .fortune-cookie-icon {
+  transform: rotate(-20deg) scale(1.1);
+}
+
+/* drawn saying: a long paper strip that unfolds */
+.markdown .fortune-slip {
+  max-width: 34rem;
+  margin: 0;
+  padding: 0.9rem 1.4rem;
+  border: 1px solid var(--fortune-edge);
+  border-radius: 2px;
+  background: var(--fortune-paper);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+  color: var(--fortune-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15em;
+  font-style: italic;
+  text-align: center;
+}
+
+.fortune-open {
+  animation: fortune-unfold 0.45s ease-out;
+}
+
+@keyframes fortune-unfold {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2) rotate(-3deg);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fortune-open,
+  .fortune-cookie-icon {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* all sayings: slips in a grid, slightly tilted like real fortune slips */
+.markdown .fortune-slips ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.markdown .fortune-slips li {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--fortune-edge);
+  border-radius: 2px;
+  background: var(--fortune-paper);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+  color: var(--fortune-ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.95em;
+  font-style: italic;
+  transform: rotate(-0.6deg);
+}
+
+.markdown .fortune-slips li:nth-child(even) {
+  transform: rotate(0.5deg);
+}
+
+.markdown .fortune-slips li:nth-child(3n) {
+  transform: rotate(-0.2deg);
+}
+
