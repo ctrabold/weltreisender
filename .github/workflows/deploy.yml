@@ -48,13 +48,12 @@ jobs:
         run: hugo --minify --baseURL="https://ctrabold.github.io/weltreisender"
       - name: Check homepages
         # another page rendered to the same URL (e.g. a section permalink resolving to /)
-        # silently replaces the homepage; expected titles come from the homepages' front matter
+        # silently replaces the homepage; structural check, no wording: the theme marks the
+        # page kind on <body> (book-kind-home), so editorial changes cannot break it
         run: |
-          for lang in "content public" "content.en public/en"; do
-            set -- $lang
-            title=$(yq --front-matter=extract '.title' "$1/_index.md")
-            grep -qF "<title>$title" "$2/index.html" \
-              || { echo "::error::$2/index.html is not the homepage '$title'"; exit 1; }
+          for page in public/index.html public/en/index.html; do
+            grep -q 'class="book-kind-home' "$page" \
+              || { echo "::error::$page is not the homepage (no book-kind-home)"; exit 1; }
           done
       - name: Check search index
         # assets/search-data.json is a template: the build passes even if it writes broken JSON,
@@ -74,19 +73,17 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Smoke test live homepages
-        # the deployed site, not the build: both homepages carry their front matter title
+        # the deployed site, not the build: both homepages answer and are of kind home
         # (retries while GitHub Pages propagates the new version)
         env:
           URL: ${{ steps.deployment.outputs.page_url }}
         run: |
-          de=$(yq --front-matter=extract '.title' content/_index.md)
-          en=$(yq --front-matter=extract '.title' content.en/_index.md)
-          for attempt in 1 2 3 4 5 6; do
-            curl -fsSL "$URL" | grep -qF "<title>$de" \
-              && curl -fsSL "${URL}en/" | grep -qF "<title>$en" && exit 0
+          for _ in 1 2 3 4 5 6; do
+            curl -fsSL "$URL" | grep -q 'class="book-kind-home' \
+              && curl -fsSL "${URL}en/" | grep -q 'class="book-kind-home' && exit 0
             sleep 10
           done
-          echo "::error::$URL or ${URL}en/ is not the homepage ('$de' / '$en')"; exit 1
+          echo "::error::$URL or ${URL}en/ is not the homepage (no book-kind-home)"; exit 1
       - name: Smoke test live internal links
         # every internal link on both homepages (the menu reaches all sections and posts) must
         # answer; external links are checked monthly by links.yml
