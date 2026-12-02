@@ -1,0 +1,33 @@
+{{- /*
+  Speech bubbles. Text inside is Markdown (links work).
+  - Quote: {{< say who=`little girl at the campsite` >}}Look, Mummy!{{< /say >}}: speech bubble
+    with the speaker as its source line inside; consecutive quotes alternate left and right.
+  - FAQ as a chat window: {{< say q MK >}}Question?{{< /say >}} on the left with a round avatar
+    showing the asker's initials (colour picked from the initials; "?" if none), and
+    {{< say a >}}Answer{{< /say >}} on the right with my avatar (assets/avatars/christian.webp,
+    cropped from the 18 Oct 2009 self-portrait). Screen readers hear "Frage:"/"Antwort:"
+    (i18n say.question/say.answer); avatars are decorative.
+*/ -}}
+{{- $kind := "quote" }}
+{{- if not .IsNamedParams }}{{ $kind = .Get 0 }}{{ end }}
+{{- if not (in (slice "q" "a" "quote") $kind) }}{{ errorf "say: unknown kind %q in %s (q, a or who=…)" $kind .Position }}{{ end }}
+{{- $text := .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block") }}
+{{- if eq $kind "quote" }}
+{{- /* consecutive quotes alternate sides (shortcode position on the page) */}}
+<figure class="say say-quote say-{{ cond (modBool .Ordinal 2) "left" "right" }}">
+  <blockquote>{{ $text }}</blockquote>
+  {{- with .Get "who" }}<figcaption>– {{ . | $.Page.RenderString }}</figcaption>{{ end }}
+</figure>
+{{- else if eq $kind "q" }}
+{{- $initials := .Get 1 | default "?" }}
+<figure class="say say-q">
+  <span class="say-avatar say-initials say-c{{ mod (hash.FNV32a $initials) 6 }}" aria-hidden="true">{{ $initials }}</span>
+  <blockquote class="say-bubble"><span class="visually-hidden">{{ i18n "say.question" }}</span>{{ $text }}</blockquote>
+</figure>
+{{- else }}
+{{- $me := resources.Get "avatars/christian.webp" }}
+<figure class="say say-a">
+  <blockquote class="say-bubble"><span class="visually-hidden">{{ i18n "say.answer" }}</span>{{ $text }}</blockquote>
+  {{- with $me }}<img class="say-avatar" src="{{ .RelPermalink }}" width="40" height="40" alt="" />{{ end }}
+</figure>
+{{- end }}

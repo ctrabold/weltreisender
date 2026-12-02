@@ -844,3 +844,158 @@ svg.heading-icon {
   margin: 0.25rem 0 0;
   padding-inline-start: 1.25rem;
 }
+
+/* {{< say >}}: speech bubbles. FAQ as a chat window (question left with initials, answer right
+   with my photo, both avatars round); quotes as full-width bubbles with the speaker inside */
+:root {
+  --say-bubble: #eef1f4;
+  --say-answer: #dbeafe;
+  --say-source: #4f5a64; /* >= 4.5:1 on both bubble colours */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --say-bubble: #3b4252;
+    --say-answer: #2f4a6b;
+    --say-source: #c3cad5;
+  }
+}
+
+:root[data-theme="dark"] {
+  --say-bubble: #3b4252;
+  --say-answer: #2f4a6b;
+  --say-source: #c3cad5;
+}
+
+.markdown figure.say {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.markdown figure.say-a {
+  justify-content: flex-end;
+}
+
+/* no quote bar of the theme (blockquote::before) and no theme padding inside bubbles */
+.markdown figure.say blockquote::before {
+  display: none;
+}
+
+.markdown .say-bubble {
+  max-width: 80%;
+  margin: 0;
+  padding: 0.6rem 0.9rem;
+  border-radius: 1.1rem;
+  background: var(--say-bubble);
+}
+
+.markdown .say-q .say-bubble {
+  border-bottom-left-radius: 0.3rem;
+}
+
+.markdown .say-a .say-bubble {
+  border-bottom-right-radius: 0.3rem;
+  background: var(--say-answer);
+}
+
+/* paragraphs without outer spacing (the hidden "Frage:"/"Antwort:" label is the first child, so
+   the theme's :first-child rule misses them) */
+.markdown figure.say p {
+  margin: 0;
+}
+
+.markdown figure.say p + p {
+  margin-top: 0.5em;
+}
+
+.say-avatar {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.say-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* asker colours, picked from the initials; white text has at least 4.5:1 on each */
+.say-c0 {
+  background: #4c5f86;
+}
+.say-c1 {
+  background: #7d4a76;
+}
+.say-c2 {
+  background: #3f6b59;
+}
+.say-c3 {
+  background: #8a5a2b;
+}
+.say-c4 {
+  background: #5d4d8a;
+}
+.say-c5 {
+  background: #3b6878;
+}
+
+/* quote: speech bubble with a tail and the speaker inside, alternating left and right */
+.markdown figure.say-quote {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 85%;
+  margin: 1rem 0 1.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 1.1rem;
+  background: var(--say-bubble);
+}
+
+.markdown figure.say-right {
+  margin-left: auto;
+  background: var(--say-answer);
+}
+
+.markdown figure.say-quote::after {
+  position: absolute;
+  bottom: -0.6rem;
+  left: 1.5rem;
+  border-width: 0.7rem 0.7rem 0 0;
+  border-style: solid;
+  border-color: var(--say-bubble) transparent transparent;
+  content: "";
+}
+
+.markdown figure.say-right::after {
+  right: 1.5rem;
+  left: auto;
+  border-width: 0.7rem 0 0 0.7rem;
+  border-color: var(--say-answer) transparent transparent;
+}
+
+.markdown figure.say-quote blockquote {
+  margin: 0;
+  padding: 0;
+  font-size: 1.05em;
+}
+
+.markdown figure.say-quote figcaption {
+  margin-top: 0.3rem;
+  color: var(--say-source);
+  font-size: 0.85em;
+}
+
+/* links in bubbles: text colour plus underline, the link blue lacks contrast on the bubble colours */
+.markdown figure.say a {
+  color: inherit;
+  text-decoration: underline;
+}
