@@ -1356,10 +1356,10 @@ svg.heading-icon {
     word-break: break-all;
   }
 
-  /* navigation and controls do nothing on paper */
+  /* navigation and controls do nothing on paper; the map credit (OpenStreetMap, ODbL) must stay */
   .book-prev-next,
   .book-page-toc,
-  .leaflet-control-container,
+  .leaflet-control-container .leaflet-control:not(.leaflet-control-attribution),
   .fortune-draw,
   .anchor {
     display: none !important;
