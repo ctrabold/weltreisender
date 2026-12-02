@@ -1,0 +1,3 @@
+{{- /* copy of the hugo-book partial (theme c3319fd): the homepage shows the site title only, without
+     its page title ("Willkommen • …") */ -}}
+{{ if not .IsHome }}{{ with partial "docs/title" . }}{{ . }} • {{ end }}{{ end }}{{ .Site.Title -}}
