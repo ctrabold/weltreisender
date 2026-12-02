@@ -1,21 +1,27 @@
-{{- $attributes := partial "docs/text/mapper" (dict
-  "attributes" (cond .IsNamedParams .Params dict)
-  "merge" (dict
-    "class" "section-steps"
-  )
-) -}}
-<div {{ partial "docs/html-attrs" $attributes | safeHTMLAttr }}>
-
-<dl>
-{{ range sort .Page.Pages "Date" "asc" }}
-  <dt>
-    <a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a>
-  </dt>
-  {{ if (in $.Params "summary") -}}
-  <dd class="markdown-inner">
-    {{- or .Description .Summary site.Params.description | plainify | htmlUnescape }}
-  </dd>
-  {{ end -}}
-{{ end }}
-</dl>
+{{- /*
+  Overview of a section's pages (year and month indexes: {{<section>}} / {{<section summary>}}) as
+  a timeline, like the chapters on the homepage ({{< chapter >}}, same CSS): diary posts show their
+  date ("Di 05 Jan", i18n menu.weekdays/months) as the time label, their own headline as the title
+  (place of the German page if there is none) and, with `summary`, their opening sentences
+  (docs/post-intro). Sub-sections (months) show their title. Order: date ascending.
+*/ -}}
+{{- $summary := in $.Params "summary" }}
+<div class="timeline">
+{{- range sort .Page.Pages "Date" "asc" }}
+  {{- $when := "" }}{{ $title := partial "docs/title" . }}{{ $text := "" }}
+  {{- if and .IsPage .File (findRE `^docs/20\d\d/` .File.Path) }}
+    {{- $d := .Date }}
+    {{- $when = printf "%s %s %s" (index (split (i18n "menu.weekdays") " ") (int $d.Weekday)) ($d.Format "02") (index (split (i18n "menu.months") " ") (sub (int $d.Month) 1)) }}
+    {{- $intro := partial "docs/post-intro" . }}
+    {{- $title = $intro.title }}
+    {{- if not $title }}{{ with partial "docs/location-source" . }}{{ with .Params.location }}{{ $title = .placeName }}{{ end }}{{ end }}{{ end }}
+    {{- $title = $title | default (partial "docs/title" .) }}
+    {{- $text = $intro.text }}
+  {{- end }}
+  <a class="chapter-card" href="{{ .RelPermalink }}">
+    {{- with $when }}<span class="chapter-when">{{ . }}</span>{{ end }}
+    <span class="chapter-title">{{ $title }}</span>
+    {{- if $summary }}{{ with $text | default (or .Description .Summary | plainify | htmlUnescape | truncate 160) }}<span class="chapter-text">{{ . }}</span>{{ end }}{{ end }}
+  </a>
+{{- end }}
 </div>

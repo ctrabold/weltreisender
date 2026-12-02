@@ -1,0 +1,38 @@
+{{- /*
+  Headline and opening sentences of a diary post, for overviews ({{<section>}}). Reads the Markdown
+  source: skips the date heading (first "## …"), images, shortcodes and date lines ("5. Januar 2010",
+  "Chengdu, 14. November", "16 January 2010"). The first block is the headline if it is a heading or a short line
+  without a full stop; the text is the next paragraph, sentence by sentence until about 80 chars
+  (after a closing colon the next paragraph continues it; photo link lines are skipped).
+  Returns (dict "title" "…" "text" "…"); empty strings if not found. Context: the page.
+*/ -}}
+{{- $title := "" }}{{ $text := "" }}{{ $skippedDate := false }}
+{{- range split (replaceRE `\r` "" .RawContent) "\n\n" }}
+  {{- $b := strings.TrimSpace (replaceRE `\x{200b}` "" .) }}
+  {{- if not $b }}{{ continue }}{{ end }}
+  {{- if and (not $skippedDate) (hasPrefix $b "## ") }}{{ $skippedDate = true }}{{ continue }}{{ end }}
+  {{- if or (hasPrefix $b "![") (hasPrefix $b "{{") (hasPrefix $b "<") (hasPrefix $b ">") (hasPrefix $b "-") (hasPrefix $b "|") }}{{ continue }}{{ end }}
+  {{- if findRE `^(Bilder|Fotos|Photos|Pictures|Video)s?:` $b }}{{ continue }}{{ end }}{{/* photo link lines */}}
+  {{- if and (lt (len $b) 45) (findRE `^(\pL[\pL .-]*, )?\d{1,2}\.?( \pL+\.?)?( \d{4})?( (bis|to|-|–) \d{1,2}\.?( \pL+\.?)?( \d{4})?)?$` $b) }}{{ continue }}{{ end }}
+  {{- $plain := $b | replaceRE `^#+\s*` "" | replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" | replaceRE `[*_]+` "" | replaceRE `\s+` " " | strings.TrimSpace }}
+  {{- if not $title }}
+    {{- if or (hasPrefix $b "#") (and (le (len $plain) 90) (not (hasSuffix $plain "."))) }}{{ $title = $plain }}{{ continue }}{{ end }}
+    {{- $title = "-" }}{{/* no headline: this block is already the text */}}
+  {{- end }}
+  {{- if hasPrefix $b "#" }}{{ continue }}{{ end }}
+  {{- $part := "" }}
+  {{- /* a full stop after a number is an ordinal ("20. April"), not the end of a sentence: protected
+       as ⁘ during the split */}}
+  {{- range findRE `[^.!?…:]+[.!?…:]+["“”'’)]*\s*` (replaceRE `(\d)\.(\s)` "$1⁘$2" $plain) }}
+    {{- if ge (len (printf "%s%s" $text $part)) 80 }}{{ break }}{{ end }}
+    {{- $part = printf "%s%s" $part (replace . "⁘" ".") }}
+  {{- end }}
+  {{- $text = strings.TrimSpace (printf "%s %s" $text ($part | default ($plain | truncate 160))) }}
+  {{- /* the text continues in the next paragraph after a colon or comma ("Neuigkeiten aus Kunming: …",
+       "Liebe Leute, …") and after a very short start ("Ahoj!", "Hurra!") */}}
+  {{- if and (lt (len $text) 80) (or (hasSuffix $text ":") (hasSuffix $text ",") (lt (len $text) 25)) }}{{ continue }}{{ end }}
+  {{- break }}
+{{- end }}
+{{- if eq $title "-" }}{{ $title = "" }}{{ end }}
+{{- /* still ending in a colon at the length limit: end with an ellipsis instead */}}
+{{- return (dict "title" $title "text" (strings.TrimSpace $text | replaceRE `:$` " …")) }}
