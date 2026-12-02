@@ -1134,3 +1134,31 @@ svg.heading-icon {
   transform: rotate(-0.2deg);
 }
 
+/* {{< checklist >}} task lists (- [x] …): checkboxes instead of bullets, done items quieter */
+.markdown ul:has(> li > label > input[type="checkbox"]) {
+  padding-inline-start: 0.25rem;
+  list-style: none;
+}
+
+.markdown li > label > input[type="checkbox"] {
+  width: 1.05em;
+  height: 1.05em;
+  margin: 0 0.5em 0 0;
+  vertical-align: -0.15em;
+  accent-color: var(--color-link);
+}
+
+.markdown li:has(> label > input[type="checkbox"]:checked) {
+  color: var(--menu-muted);
+}
+
+/* category and tag lines under a post: a lone link ("Blog") needs a 24px tall target (WCAG 2.2
+   target-size); more line height gives it */
+.book-post-terms {
+  line-height: 1.6rem;
+}
+
+.book-post-terms a {
+  display: inline-block;
+  min-height: 1.5rem;
+}

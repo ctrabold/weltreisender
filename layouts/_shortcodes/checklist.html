@@ -1,0 +1,14 @@
+{{- /*
+  Markdown task list (- [x] done, - [ ] open) with accessible checkboxes: Hugo renders each box as
+  a bare <input>, which screen readers cannot tie to its text (axe "label"). This wraps box and
+  text in a <label>. Usage (blank lines around the list):
+  {{< checklist >}}
+
+  - [x] done
+  - [ ] open
+
+  {{< /checklist >}}
+*/ -}}
+{{- .Inner | strings.TrimSpace | .Page.RenderString (dict "display" "block")
+  | replaceRE `<li><input ([^>]*)>\s*(.*?)</li>` `<li><label><input $1> $2</label></li>`
+  | safeHTML }}
