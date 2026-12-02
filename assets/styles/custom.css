@@ -1612,3 +1612,19 @@ svg.heading-icon {
     transform: rotate(10deg);
   }
 }
+
+/* print: elements drawn only with a background colour would vanish, because browsers leave
+   backgrounds out by default; these keep their colours (bars, initial circles, speech bubbles) */
+@media print {
+  .book-datasheet .ds-bar,
+  .book-datasheet .ds-bar span,
+  .mood-days-bar,
+  .mood-days-bar *,
+  .say-initials,
+  .say-bubble,
+  figure.say-quote,
+  figure.say-quote::after {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
