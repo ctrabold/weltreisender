@@ -13,3 +13,5 @@ categories: ["Orga", "Mindset"]
 Danke an meine lieben Freunde und Familie für ihre Unterstützung!
 
 Meiner Familie, meinen neuen und alten Freunden und allen wunderbaren Menschen, die ich auf der Reise treffen und kennen lernen durfte.
+
+Und Dir fürs Mitlesen! Wenn Dir die Reise Freude gemacht hat, kannst Du mir [einen Tee für die nächste Etappe spendieren](https://ko-fi.com/ctrabold) 🍵

@@ -7,3 +7,6 @@
     if (s === 'small' || s === 'large') document.documentElement.setAttribute('data-text-size', s);
   } catch (e) {}
 </script>
+
+{{- /* large share preview on X and messengers (twitter:card summary_large_image, from params.images) */ -}}
+{{ partial "twitter_cards.html" . }}

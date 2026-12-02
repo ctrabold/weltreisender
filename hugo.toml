@@ -31,12 +31,16 @@ ignoreLogs = ['warning-duplicate-target-paths']
 label = 'Deutsch'
 contentDir = 'content'
 weight = 1
+[languages.de.params]
+  images = ['social/weltreisender-de.jpg'] # share preview (og:image), 1280x640, static/social/
 [languages.en]
 label = 'English'
 contentDir = 'content.en'
 weight = 2
 locale = 'en-gb'
 title = 'Christian Trabold - Travel Blog - World Traveller'
+[languages.en.params]
+  images = ['social/weltreisender-en.jpg'] # share preview (og:image), 1280x640, static/social/
 
 [[languages.en.menus.after]]
   name = 'Map'
