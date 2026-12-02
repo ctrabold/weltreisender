@@ -1325,3 +1325,17 @@ svg.heading-icon {
     background: var(--body-background);
   }
 }
+
+/* desktop: pages without the right column (bookToc: false) keep its width as empty space, so the
+   text column sits in the same place on every page instead of jumping to the centre */
+@media screen and (min-width: 56rem) {
+  .book-container:not(:has(> .book-toc))::after {
+    flex: 0 0 var(--toc-width);
+    margin-inline-end: auto;
+    content: "";
+  }
+
+  .book-container:not(:has(> .book-toc)) > .book-page {
+    margin-inline-end: 0;
+  }
+}
