@@ -1668,6 +1668,24 @@ svg.heading-icon {
   font-size: 10px;
 }
 
+/* the day's map as a saved image in the book (scripts/make-map-images.py) */
+.route-map {
+  margin: 1rem 0;
+}
+
+.route-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.route-map figcaption {
+  color: var(--menu-muted);
+  font-size: 0.75em;
+  text-align: right;
+}
+
 /* the book page (layouts/journey-book.html): cover, contents, one day per page in print */
 .journey-cover img {
   display: block;
@@ -1756,7 +1774,8 @@ svg.heading-icon {
     max-height: 85mm;
   }
 
-  .journey-book .route-svg {
+  .journey-book .route-svg,
+  .journey-book .route-map {
     max-width: 150mm;
   }
 

@@ -2,8 +2,8 @@
   The whole journey as one page for printing and the PDF (content/buch.md, content.en/book.md,
   layout: journey-book): cover, contents by month, then every diary post of the trip (front
   matter `trip` if set, else params.defaultTrip) in date order, and the thank-you page last; each starting on a new page with its
-  text and photos, the place, a static route map (docs/route-svg, no map tiles), the elevation
-  profile and the day datasheet. Print styles: assets/styles/custom.css (@media print).
+  text and photos, the place, the day's map (saved image from scripts/make-map-images.py, else the
+  static route drawing docs/route-svg; no map requests while printing), the elevation profile and the day datasheet. Print styles: assets/styles/custom.css (@media print).
 */ -}}
 {{ define "main" }}
 {{- $trip := .Params.trip | default site.Params.defaultTrip }}
@@ -43,7 +43,18 @@
     {{- with $src.Params.location }}
     <p class="journey-place">{{ i18n "location.place" }}: {{ .name }}</p>
     {{- end }}
+    {{- /* the day's map as a saved image (scripts/make-map-images.py, real map with route); without
+         one the static route drawing (docs/route-svg) */}}
+    {{- $map := false }}
+    {{- with $src.File }}{{ $map = resources.Get (printf "maps/%s%s.webp" (strings.TrimPrefix "docs/" .Dir) .ContentBaseName) }}{{ end }}
+    {{- with $map }}
+    <figure class="route-map">
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "book.routeMap" }}" />
+      <figcaption>{{ i18n "book.mapCredit" }}</figcaption>
+    </figure>
+    {{- else }}
     {{ partial "docs/route-svg" $src }}
+    {{- end }}
     {{ partial "docs/elevation" (dict "leg" (partial "docs/route-leg" $src) "cursor" false) }}
     {{ partial "docs/datasheet" . }}
   </section>
