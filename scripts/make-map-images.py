@@ -58,6 +58,12 @@ def main() -> int:
     ap.add_argument(
         "--limit", type=int, default=0, help="make at most this many images (0 = all)"
     )
+    ap.add_argument(
+        "--only",
+        action="append",
+        default=[],
+        help="only this leg, e.g. 2009/06/2009-06-04 (repeatable, redoes it)",
+    )
     args = ap.parse_args()
 
     routes = sorted(ROUTES.glob("*/*/*.json"))
@@ -67,6 +73,10 @@ def main() -> int:
         if args.force or not (OUT / r.relative_to(ROUTES)).with_suffix(".webp").exists()
     ]
     print(f"{len(routes)} route legs, {len(todo)} map image(s) to make")
+    if args.only:
+        todo = [
+            r for r in routes if str(r.relative_to(ROUTES).with_suffix("")) in args.only
+        ]
     if args.limit:
         todo = todo[: args.limit]
     if not args.apply:
