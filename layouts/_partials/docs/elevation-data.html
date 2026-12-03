@@ -1,0 +1,21 @@
+{{- /*
+  Elevation profile of a route leg (bike/foot legs with `elevation`, data/routes), scaled to a
+  600 x 120 drawing: returns (dict points total min range w h line max ascent descent) or false.
+  Used by docs/elevation (the SVG) and docs/location (hover on the website). Context: the leg.
+*/ -}}
+{{- $profile := false }}
+{{- with and . .elevation }}
+  {{- $w := 600.0 }}
+  {{- $h := 120.0 }}
+  {{- $total := float (index (index .points (sub (len .points) 1)) 0) }}
+  {{- $min := float .min }}
+  {{- $range := math.Max 1 (sub (float .max) $min) }}
+  {{- $pts := slice }}
+  {{- range .points }}
+    {{- $x := mul (div (float (index . 0)) (math.Max 0.01 $total)) $w }}
+    {{- $y := sub $h (mul (div (sub (float (index . 1)) $min) $range) (sub $h 16)) }}
+    {{- $pts = $pts | append (printf "%.1f,%.1f" $x $y) }}
+  {{- end }}
+  {{- $profile = dict "points" .points "total" $total "min" $min "range" $range "w" $w "h" $h "line" (delimit $pts " ") "max" .max "minLabel" .min "ascent" .ascent "descent" .descent }}
+{{- end }}
+{{- return $profile }}

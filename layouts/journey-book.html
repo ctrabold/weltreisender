@@ -1,0 +1,59 @@
+{{- /*
+  The whole journey as one page for printing and the PDF (content/buch.md, content.en/book.md,
+  layout: journey-book): cover, contents by month, then every diary post of the trip (front
+  matter `trip` if set, else params.defaultTrip) in date order, and the thank-you page last; each starting on a new page with its
+  text and photos, the place, a static route map (docs/route-svg, no map tiles), the elevation
+  profile and the day datasheet. Print styles: assets/styles/custom.css (@media print).
+*/ -}}
+{{ define "main" }}
+{{- $trip := .Params.trip | default site.Params.defaultTrip }}
+{{- $days := slice }}
+{{- range sort (where site.RegularPages "Section" "docs") "Date" }}
+  {{- if and .File (findRE `^docs/20\d\d/` .File.Path) (eq (partial "docs/trip-key" .) $trip) }}{{ $days = $days | append . }}{{ end }}
+{{- end }}
+<article class="markdown book-article journey-book">
+  <section class="journey-cover">
+    {{- with resources.Get "images/2009/10/18/4084405010.webp" }}
+    <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "hero.imgAlt" }}" />
+    {{- end }}
+    <h1>{{ i18n "hero.title" | safeHTML }}</h1>
+    <p class="journey-lead">{{ i18n "hero.lead" }}</p>
+    <p class="journey-author">Christian Trabold</p>
+  </section>
+
+  <nav class="journey-contents" aria-label="{{ i18n "toc.page" }}">
+    <h2>{{ i18n "toc.page" }}</h2>
+    {{- range $days.GroupByDate "2006-01" "asc" }}
+    {{- $first := index .Pages 0 }}
+    <h3>{{ time.Format "January 2006" $first.Date }}</h3>
+    <ol>
+      {{- range .Pages.ByDate }}
+      {{- $intro := partial "docs/post-intro" . }}
+      <li><a href="#{{ .File.ContentBaseName }}">{{ .Date.Format "02.01." }} {{ $intro.title | default .LinkTitle }}</a></li>
+      {{- end }}
+    </ol>
+    {{- end }}
+  </nav>
+
+  {{- range $days }}
+  {{- $src := partial "docs/location-source" . }}
+  <section class="journey-day" id="{{ .File.ContentBaseName }}">
+    {{- /* photos load at once (no lazy loading), so printing and the PDF never miss one */}}
+    {{ replace .Content ` loading="lazy"` "" | safeHTML }}
+    {{- with $src.Params.location }}
+    <p class="journey-place">{{ i18n "location.place" }}: {{ .name }}</p>
+    {{- end }}
+    {{ partial "docs/route-svg" $src }}
+    {{ partial "docs/elevation" (dict "leg" (partial "docs/route-leg" $src) "cursor" false) }}
+    {{ partial "docs/datasheet" . }}
+  </section>
+  {{- end }}
+
+  {{- /* closing page: the thank-you (translationKey danke) */}}
+  {{- with index (where site.RegularPages "Params.translationKey" "danke") 0 }}
+  <section class="journey-day journey-thanks" id="danke">
+    {{ .Content }}
+  </section>
+  {{- end }}
+</article>
+{{ end }}

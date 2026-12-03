@@ -14,6 +14,8 @@ say.answer = 'Answer:'
 fortune.crack = 'Open a travel fortune cookie' # fortune cookie button ({{< fortune >}})
 fortune.again = 'Open another fortune cookie'
 fortune.egg = 'A very special fortune cookie: <a href="{{ .url }}">wholegrain biscuits with sunflower seeds</a> – from two women from Germany, on a pass in Kyrgyzstan. They sweetened every pass for me.' # easter egg on the 10th cookie (post 2009-08-27)
+book.routeMap = 'Route of the day' # static route map (docs/route-svg)
+book.mapCredit = 'Route: BRouter · map data © OpenStreetMap contributors (ODbL)'
 hero.title = 'A year by bike<br>from Germany to Singapore' # homepage intro ({{< hero >}})
 hero.lead = '2009–2010. My travel diary – just as I wrote it on the road back then: deliberately unabridged, even though I see many things differently today.'
 hero.imgAlt = 'Sweeping sand dunes beside a desert road in China, a cyclist on the right'

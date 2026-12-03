@@ -1628,3 +1628,152 @@ svg.heading-icon {
     print-color-adjust: exact;
   }
 }
+
+/* static route map (docs/route-svg): print and the book */
+.route-svg {
+  margin: 1rem 0;
+}
+
+.route-svg-bg {
+  fill: var(--gray-100);
+  stroke: var(--gray-200);
+}
+
+.route-svg-line {
+  fill: none;
+  stroke: #1a73e8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.route-svg-dashed {
+  stroke-dasharray: 6 8;
+}
+
+.route-svg-start {
+  fill: #fff;
+  stroke: #1a73e8;
+  stroke-width: 3;
+}
+
+.route-svg-end {
+  fill: #e53935;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.route-svg-credit {
+  fill: var(--menu-muted);
+  font-size: 10px;
+}
+
+/* the book page (layouts/journey-book.html): cover, contents, one day per page in print */
+.journey-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.journey-cover h1 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.journey-lead {
+  color: var(--menu-muted);
+  font-size: 1.15em;
+}
+
+.journey-author {
+  margin-top: 2rem;
+  font-weight: 600;
+}
+
+.journey-contents ol {
+  padding-inline-start: 0;
+  columns: 2 16rem;
+  list-style: none;
+}
+
+.journey-contents li {
+  break-inside: avoid;
+  font-size: 0.9em;
+}
+
+.journey-day {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.journey-place {
+  color: var(--menu-muted);
+  font-size: 0.9em;
+}
+
+@media print {
+  .journey-cover,
+  .journey-contents {
+    break-after: page;
+  }
+
+  .journey-day {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+    break-before: page;
+  }
+
+  /* the book prints compact: 9pt (about 12px) text and smaller photos for fewer pages;
+     readers can still scale it up in the print dialog */
+  .journey-book {
+    font-size: 9pt;
+    line-height: 1.45;
+  }
+
+  .journey-book h1,
+  .journey-book .book-title {
+    font-size: 14pt;
+  }
+
+  .journey-book h2 {
+    font-size: 12pt;
+  }
+
+  .journey-book h3,
+  .journey-book h4 {
+    font-size: 10pt;
+  }
+
+  .journey-book p {
+    margin: 0.4em 0;
+  }
+
+  .journey-book .photo > img {
+    max-height: 85mm;
+  }
+
+  .journey-book .route-svg {
+    max-width: 150mm;
+  }
+
+  .journey-book .book-elevation svg {
+    max-height: 30mm;
+  }
+
+  /* the website map (Leaflet) is replaced by the static route map in the book */
+  .journey-book .leaflet-container {
+    display: none;
+  }
+
+  .route-svg-bg,
+  .route-svg-line,
+  .route-svg-start,
+  .route-svg-end {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

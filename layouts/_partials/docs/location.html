@@ -46,36 +46,9 @@
 
     <div id="{{ $id }}" style="height: 320px; width: 100%; border-radius: 8px; margin: 1rem 0;"></div>
 
-    {{- $profile := false }}
-    {{- /* elevation profile of the leg (bike/foot only), drawn as static SVG */}}
-    {{- with and $leg $leg.elevation }}
-      {{- $w := 600.0 }}
-      {{- $h := 120.0 }}
-      {{- $total := float (index (index .points (sub (len .points) 1)) 0) }}
-      {{- $min := float .min }}
-      {{- $range := math.Max 1 (sub (float .max) $min) }}
-      {{- $pts := slice }}
-      {{- range .points }}
-        {{- $x := mul (div (float (index . 0)) (math.Max 0.01 $total)) $w }}
-        {{- $y := sub $h (mul (div (sub (float (index . 1)) $min) $range) (sub $h 16)) }}
-        {{- $pts = $pts | append (printf "%.1f,%.1f" $x $y) }}
-      {{- end }}
-      {{- $line := delimit $pts " " }}
-      {{- $profile = dict "points" .points "total" $total "min" $min "range" $range "w" $w "h" $h }}
-    <details class="book-elevation" open>
-      <summary>{{ i18n "elevationProfile" }}: {{ printf "%.0f" $total }} km · ↗ {{ .ascent }} m · ↘ {{ .descent }} m</summary>
-      <svg id="{{ $id }}-profile" viewBox="0 0 600 140" width="100%" role="img" aria-label="{{ i18n "elevationProfile" }}">
-        <polygon points="0,{{ $h }} {{ $line }} {{ $w }},{{ $h }}" fill="#1a73e8" fill-opacity="0.15" />
-        <polyline points="{{ $line }}" fill="none" stroke="#1a73e8" stroke-width="2" />
-        <line x1="0" y1="{{ $h }}" x2="{{ $w }}" y2="{{ $h }}" stroke="currentColor" stroke-opacity="0.3" />
-        <text x="2" y="12" font-size="11" fill="currentColor">{{ .max }} m</text>
-        <text x="2" y="{{ sub $h 4 }}" font-size="11" fill="currentColor">{{ .min }} m</text>
-        <text x="0" y="135" font-size="11" fill="currentColor">0 km</text>
-        <text x="{{ $w }}" y="135" font-size="11" fill="currentColor" text-anchor="end">{{ printf "%.0f" $total }} km</text>
-        <g class="cursor"><line x1="0" x2="0" y1="0" y2="{{ $h }}" /><circle r="4" cx="0" cy="0" /><text x="0" y="12"></text></g>
-      </svg>
-    </details>
-    {{- end }}
+    {{- /* elevation profile of the leg (bike/foot only), static SVG; $profile feeds the hover below */}}
+    {{- $profile := partial "docs/elevation-data" $leg }}
+    {{ partial "docs/elevation" (dict "leg" $leg "id" $id) }}
 
     <script>
     document.addEventListener("DOMContentLoaded", function () {

@@ -1,0 +1,41 @@
+{{- /*
+  Static map of a day's route for print and the book: the leg from data/routes as an SVG line
+  (start dot, finish marker), projected with longitude scaled by cos(latitude), no map tiles
+  (no requests to OpenStreetMap). Unrouted legs (train, boat, plane, unknown) are dashed. The
+  route geometry comes from OpenStreetMap data via BRouter, hence the credit line (ODbL).
+  Context: the location source page (German). Renders nothing without a leg.
+*/ -}}
+{{- $leg := partial "docs/route-leg" . }}
+{{- with and $leg $leg.coordinates }}
+  {{- $all := . }}
+  {{- $step := math.Max 1 (math.Ceil (div (float (len $all)) 400.0)) }}
+  {{- $pts := slice }}
+  {{- range $i, $c := $all }}{{ if or (eq (mod $i (int $step)) 0) (eq $i (sub (len $all) 1)) }}{{ $pts = $pts | append (dict "lat" (float (index $c 0)) "lon" (float (index $c 1))) }}{{ end }}{{ end }}
+  {{- $minLat := 90.0 }}{{ $maxLat := -90.0 }}{{ $minLon := 180.0 }}{{ $maxLon := -180.0 }}
+  {{- range $pts }}
+    {{- $minLat = math.Min $minLat .lat }}{{ $maxLat = math.Max $maxLat .lat }}
+    {{- $minLon = math.Min $minLon .lon }}{{ $maxLon = math.Max $maxLon .lon }}
+  {{- end }}
+  {{- $k := math.Cos (mul (div (add $minLat $maxLat) 2.0) (div math.Pi 180.0)) }}
+  {{- $w := 600.0 }}{{ $h := 260.0 }}{{ $pad := 24.0 }}
+  {{- $spanX := math.Max 0.0001 (mul (sub $maxLon $minLon) $k) }}
+  {{- $spanY := math.Max 0.0001 (sub $maxLat $minLat) }}
+  {{- $scale := math.Min (div (sub $w (mul 2 $pad)) $spanX) (div (sub $h (mul 2 $pad)) $spanY) }}
+  {{- $offX := div (sub $w (mul $spanX $scale)) 2.0 }}{{ $offY := div (sub $h (mul $spanY $scale)) 2.0 }}
+  {{- $xy := slice }}
+  {{- range $pts }}
+    {{- $x := add $offX (mul (mul (sub .lon $minLon) $k) $scale) }}
+    {{- $y := sub (sub $h $offY) (mul (sub .lat $minLat) $scale) }}
+    {{- $xy = $xy | append (printf "%.1f,%.1f" $x $y) }}
+  {{- end }}
+  {{- $first := split (index $xy 0) "," }}{{ $last := split (index $xy (sub (len $xy) 1)) "," }}
+<figure class="route-svg">
+  <svg viewBox="0 0 {{ $w }} {{ add $h 18 }}" width="100%" role="img" aria-label="{{ i18n "book.routeMap" }}">
+    <rect x="0" y="0" width="{{ $w }}" height="{{ $h }}" rx="6" class="route-svg-bg" />
+    <polyline points="{{ delimit $xy " " }}" class="route-svg-line{{ if not $leg.routed }} route-svg-dashed{{ end }}" />
+    <circle cx="{{ index $first 0 }}" cy="{{ index $first 1 }}" r="5" class="route-svg-start" />
+    <circle cx="{{ index $last 0 }}" cy="{{ index $last 1 }}" r="7" class="route-svg-end" />
+    <text x="{{ $w }}" y="{{ add $h 14 }}" text-anchor="end" class="route-svg-credit">{{ i18n "book.mapCredit" }}</text>
+  </svg>
+</figure>
+{{- end }}
