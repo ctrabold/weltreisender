@@ -1199,6 +1199,63 @@ svg.heading-icon {
   border-radius: 0.75rem;
 }
 
+/* "Ich bin hier!": on hovering the photo, a label with a hand-drawn arrow to me on the bike. The
+   arrow's tip sits just above my helmet, at 82.5 % across and 68 % down the full photo; --me-y is
+   that height inside the visible crop (21:9 with object-position 50% 75%, 4:3 on phones) */
+.hero-photo {
+  position: relative;
+  --me-y: 65.5%;
+}
+
+.hero-me {
+  position: absolute;
+  top: var(--me-y);
+  left: 82.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.6));
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(calc(-100% + 2px), calc(-100% - 6px));
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-photo:hover .hero-me {
+  opacity: 1;
+  transform: translate(calc(-100% + 2px), -100%);
+}
+
+.hero-me-label {
+  font-size: 1.15rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+
+.hero-me-arrow {
+  align-self: flex-end;
+  width: 3rem;
+  height: auto;
+}
+
+/* touch screens have no hover: the label stays */
+@media (hover: none) {
+  .hero-me {
+    opacity: 1;
+    transform: translate(calc(-100% + 2px), -100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-me {
+    transition: none;
+  }
+}
+
 .markdown .hero-title {
   margin: 1.25rem 0 0.5rem;
   font-size: 2rem;
@@ -1219,6 +1276,10 @@ svg.heading-icon {
 
   .hero-img {
     aspect-ratio: 4 / 3;
+  }
+
+  .hero-photo {
+    --me-y: 70.5%;
   }
 }
 
@@ -1302,9 +1363,13 @@ svg.heading-icon {
     flex-direction: column;
   }
 
-  .hero-img {
+  .hero-photo {
     order: 2;
     margin-top: 1rem;
+  }
+
+  .hero-me {
+    display: none;
   }
 
   .markdown .hero-title {

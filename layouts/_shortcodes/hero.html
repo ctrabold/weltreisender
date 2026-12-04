@@ -1,12 +1,20 @@
 {{- /*
-  Homepage intro: photo, headline and lead (i18n hero.*). In print, headline and lead come first
+  Homepage intro: photo, headline and lead (i18n hero.*). Hovering the photo points out me on the
+  bike ("Ich bin hier!", custom.css .hero-me). In print, headline and lead come first
   and the photo follows (custom.css, @media print).
   Usage: {{< hero img="/images/2009/10/18/4084405010.webp" >}}
 */ -}}
 {{- $img := resources.Get (strings.TrimPrefix "/" (replaceRE `\.(jpe?g|png)$` ".webp" (.Get "img"))) }}
 <section class="hero" aria-labelledby="hero-title">
   {{- with $img }}
-  <img class="hero-img" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "hero.imgAlt" }}" fetchpriority="high" />
+  <div class="hero-photo">
+    <img class="hero-img" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "hero.imgAlt" }}" fetchpriority="high" />
+    {{- /* on hover: a label with a hand-drawn arrow to me on the bike (decorative, the alt text says it) */}}
+    <span class="hero-me" aria-hidden="true">
+      <span class="hero-me-label">{{ i18n "hero.me" }}</span>
+      <svg class="hero-me-arrow" viewBox="0 0 64 56" width="64" height="56"><path d="M6 6c18-2 38 6 50 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 40l10 8 3-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </div>
   {{- end }}
   <h2 id="hero-title" class="hero-title">{{ i18n "hero.title" | safeHTML }}</h2>
   <p class="hero-lead">{{ i18n "hero.lead" }}</p>

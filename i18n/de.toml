@@ -19,6 +19,7 @@ book.mapCredit = 'Route: BRouter · Kartendaten © OpenStreetMap-Mitwirkende (OD
 hero.title = 'Ein Jahr mit dem Fahrrad<br>von Deutschland nach Singapur' # homepage intro ({{< hero >}})
 hero.lead = '2009–2010. Mein Reisetagebuch – so wie ich es damals unterwegs geschrieben habe: bewusst ungekürzt, auch wenn ich vieles heute anders sehe.'
 hero.imgAlt = 'Geschwungene Sanddünen neben einer Wüstenstraße in China, rechts ein Radfahrer'
+hero.me = 'Ich bin hier!' # label with an arrow to the cyclist, on hovering the photo
 photos = 'Fotos'
 datasheet.title = 'Tagesdaten'
 datasheet.day = 'Tag der Reise'
