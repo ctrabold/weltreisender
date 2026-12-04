@@ -1,7 +1,7 @@
 {{- /*
-  Homepage intro: photo, headline and lead (i18n hero.*). Hovering the photo points out me on the
-  bike ("Ich bin hier!", custom.css .hero-me). In print, headline and lead come first
-  and the photo follows (custom.css, @media print).
+  Homepage intro: photo, headline and lead (i18n hero.*). Hovering the lower half of the photo
+  points out me on the bike ("Ich bin hier!"), the upper half the way ahead (custom.css .hero-spot).
+  In print, headline and lead come first and the photo follows (custom.css, @media print).
   Usage: {{< hero img="/images/2009/10/18/4084405010.webp" >}}
 */ -}}
 {{- $img := resources.Get (strings.TrimPrefix "/" (replaceRE `\.(jpe?g|png)$` ".webp" (.Get "img"))) }}
@@ -9,11 +9,22 @@
   {{- with $img }}
   <div class="hero-photo">
     <img class="hero-img" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ i18n "hero.imgAlt" }}" fetchpriority="high" />
-    {{- /* on hover: a label with a hand-drawn arrow to me on the bike (decorative, the alt text says it) */}}
-    <span class="hero-me" aria-hidden="true">
-      <span class="hero-me-label">{{ i18n "hero.me" }}</span>
-      <svg class="hero-me-arrow" viewBox="0 0 64 56" width="64" height="56"><path d="M6 6c18-2 38 6 50 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 40l10 8 3-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    {{- /* hovering (or tapping) the lower or upper half of the photo (zone) shows a label with a
+         hand-drawn arrow; x, y: the arrow's tip in % of the full photo (custom.css translates it into
+         the visible crop); flip: label right of the tip instead of left. The label text sits in data-label (shown
+         by CSS), so it stays out of the page text the description and share previews are made from */}}
+    {{- $spots := slice
+      (dict "key" "hero.me" "zone" "bottom" "x" 82.5 "y" 68 "flip" false)
+      (dict "key" "hero.ahead" "zone" "top" "x" 30 "y" 47.5 "flip" true)
+    }}
+    {{- range $spots }}
+    <span class="hero-spot hero-spot--{{ .zone }}{{ if .flip }} hero-spot--flip{{ end }}" style="--x: {{ .x }}; --y: {{ .y }}" tabindex="-1">
+      <span class="hero-spot-mark">
+        <span class="hero-spot-label" data-label="{{ i18n .key }}"></span>
+        <svg class="hero-spot-arrow" viewBox="0 0 57.5 49.5" width="48" height="41" aria-hidden="true"><path d="M6 6c18-2 38 6 50 40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M46 40l10 8 3-13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
     </span>
+    {{- end }}
   </div>
   {{- end }}
   <h2 id="hero-title" class="hero-title">{{ i18n "hero.title" | safeHTML }}</h2>
